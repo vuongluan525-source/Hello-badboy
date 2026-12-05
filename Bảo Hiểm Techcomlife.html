@@ -1,0 +1,2431 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Hướng dẫn nghiên cứu giải pháp bảo hiểm Techcom Life</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Be+Vietnam+Pro:wght@500;600;700;800&family=Figtree:wght@500;600;700;800&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --primary-hover: #0b636f;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Fonts (Vietnamese-complete pairing preserving Vitals voice) */
+      --font-headline: 'Be Vietnam Pro', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Be Vietnam Pro', 'Figtree', sans-serif;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page {
+      border-top: var(--top-bar);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+    }
+
+    .band {
+      padding: var(--space-2xl) 0;
+    }
+    .band--wash {
+      background: var(--surface-container-low);
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .title {
+      font-weight: 800;
+      font-size: var(--display-size);
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      max-width: 24ch;
+    }
+
+    .section-title {
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.015em;
+      line-height: 1.18;
+      margin-bottom: var(--space-sm);
+    }
+
+    .subhead {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+      margin: var(--space-md) 0 0 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    .prose p { margin: 0 0 var(--space-md) 0; }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-sm);
+    }
+
+    .tabular {
+      font-family: var(--font-headline);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Top anchor navigation (flush-left, scrollable on narrow screens) */
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--card-border);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--surface-container);
+      color: var(--on-primary-container);
+    }
+    .nav-pill:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Status cards (Vitals #1 treatment) */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="watch"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .callout {
+      background: var(--primary-container);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+    }
+
+    /* Reassurance chips (Vitals #4 treatment) */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+    .chip--compact {
+      padding: 2px var(--space-sm);
+      font-size: var(--label-size);
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="watch"] {
+      background: color-mix(in srgb, var(--warning) 14%, var(--background));
+      color: var(--on-surface);
+    }
+    .chip[data-status="alert"] {
+      background: color-mix(in srgb, var(--error) 10%, var(--background));
+      color: var(--error);
+    }
+
+    /* Adaptive Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .kpi-grid * { min-width: 0; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .card-grid * { min-width: 0; }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+      line-height: 1.15;
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .kpi-note--ok { color: var(--secondary); font-weight: 600; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      min-height: 44px;
+      padding: 0 var(--space-lg);
+      border-radius: var(--rounded);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn--primary:hover { background: var(--primary-hover); }
+    .btn--secondary {
+      background: var(--background);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn--secondary:hover { background: var(--surface-container-low); }
+
+    /* Segmented controls & rate selector */
+    .rate-group {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .rate-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .rate-btn:hover { background: var(--surface-container-low); }
+    .rate-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+    .rate-btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Form Controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+    .field:last-child { margin-bottom: 0; }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    select { padding-right: 2rem; }
+    input[type="number"]:focus-visible, select:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      border-color: var(--primary);
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    input[type="range"]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Preset bar */
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover { background: var(--surface-container); }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .preset-btn:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      height: 360px;
+    }
+    .chart-box--compact {
+      min-height: 260px;
+      height: 260px;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--card-border);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-headline);
+      font-variant-numeric: tabular-nums;
+    }
+    tr.row-highlight {
+      background: var(--surface-container-low);
+      font-weight: 600;
+    }
+
+    /* Product cards & features */
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: var(--space-md) 0 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+    .feature-icon {
+      color: var(--tertiary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* Rider filter / interactive cards */
+    .rider-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .rider-card[data-selected="true"] {
+      border-left-color: var(--tertiary);
+      background: color-mix(in srgb, var(--tertiary) 4%, var(--background));
+      box-shadow: var(--card-lift);
+    }
+
+    /* Checklist interactive items */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover { background: var(--surface-container-low); }
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin: 2px 0 0 0;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Collapsible details */
+    details.inline-drawer {
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+      padding: var(--space-md) var(--space-lg);
+      margin-top: var(--space-md);
+    }
+    details.inline-drawer summary {
+      font-family: var(--font-label);
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    details.inline-drawer summary::-webkit-details-marker { display: none; }
+    details.inline-drawer[open] summary {
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--card-border);
+    }
+
+    /* SVG Diagram styling */
+    .diagram-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Family budget meter */
+    .meter-track {
+      position: relative;
+      height: 28px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+      margin: var(--space-md) 0 var(--space-sm) 0;
+    }
+    .meter-target-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 40%;   /* 10% of 25% scale */
+      width: 20%;  /* 10% to 15% of 25% scale */
+      background: color-mix(in srgb, var(--tertiary) 22%, transparent);
+      border-left: 2px dashed var(--tertiary);
+      border-right: 2px dashed var(--tertiary);
+    }
+    .meter-fill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill[data-zone="ok"] { background: var(--tertiary); }
+    .meter-fill[data-zone="warn"] { background: var(--warning); }
+    .meter-fill[data-zone="alert"] { background: var(--error); }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Inline status toast */
+    .inline-msg {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-layout, .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 var(--space-md); }
+      .band { padding: var(--space-xl) 0; }
+      .rate-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .input-pair { grid-template-columns: 1fr; }
+      .chart-box { min-height: 300px; height: 300px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- 1. HERO & EXECUTIVE BRIEF -->
+    <header class="band">
+      <div class="container">
+        <span class="kicker">
+          <i data-lucide="shield-check" width="16" height="16" aria-hidden="true"></i>
+          Hồ sơ nghiên cứu sản phẩm · Bảo hiểm nhân thọ tại Việt Nam
+        </span>
+        <h1 class="title">Giải mã hệ sinh thái bảo hiểm Techcom Life cho người mua lần đầu</h1>
+        <p class="lede">
+          Tổng hợp cấu trúc sản phẩm chính, biểu phí minh bạch, mô phỏng dòng tiền 4 mức lãi suất và hướng dẫn phối hợp sản phẩm bổ trợ y tế — giúp bạn đánh giá đúng nhu cầu trước khi tham gia hợp đồng.
+        </p>
+
+        <nav class="quick-nav" aria-label="Điều hướng nhanh các mục">
+          <a class="nav-pill" href="#sec-main-products">Sản phẩm chính</a>
+          <a class="nav-pill" href="#sec-cashflow">Minh họa dòng tiền 5%–8%</a>
+          <a class="nav-pill" href="#sec-riders">Bổ trợ y tế &amp; sức khỏe</a>
+          <a class="nav-pill" href="#sec-family-guide">Chọn gói cho gia đình có con nhỏ</a>
+          <a class="nav-pill" href="#sec-support">Chăm sóc khách hàng</a>
+        </nav>
+
+        <!-- Key Anchor Numbers from Sources -->
+        <div class="kpi-grid">
+          <div class="status-card" data-status="ok">
+            <div class="kpi-label">Bảo vệ tối đa (Max Vững Vàng)</div>
+            <div class="kpi-value">310% STBH</div>
+            <p class="kpi-note kpi-note--ok">Bảo vệ sinh mạng trọn đời tới 100 tuổi</p>
+          </div>
+          <div class="status-card" data-status="info">
+            <div class="kpi-label">Đóng phí bắt buộc &amp; Cam kết</div>
+            <div class="kpi-value">3 năm / 30 năm</div>
+            <p class="kpi-note">Bắt buộc 3 năm đầu; đóng đủ 5 năm giữ hiệu lực tới năm 30</p>
+          </div>
+          <div class="status-card" data-status="ok">
+            <div class="kpi-label">Thưởng duy trì hợp đồng</div>
+            <div class="kpi-value">50% – 200%</div>
+            <p class="kpi-note">Phí cơ bản trung bình năm tại mốc năm 10, 15 và 20</p>
+          </div>
+          <div class="status-card" data-status="watch">
+            <div class="kpi-label">Ngân sách khuyến nghị</div>
+            <div class="kpi-value">10% – 15%</div>
+            <p class="kpi-note">Tỷ lệ phí trên tổng thu nhập năm giúp duy trì bền vững</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. CONTEXT: HOW UNIVERSAL LIFE WORKS & MAIN PRODUCTS -->
+    <section id="sec-main-products" class="band band--wash">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker">Phần 1 · Danh mục sản phẩm chính</span>
+          <h2 class="section-title">Ba giải pháp cốt lõi đáp ứng ba mục tiêu tài chính khác nhau</h2>
+          <p class="lede">
+            Theo Luật Kinh doanh bảo hiểm 2022, thị trường chia làm 3 nghiệp vụ (Nhân thọ, Sức khỏe, Phi nhân thọ). Techcom Life (thành viên hệ sinh thái Techcombank) cung cấp 2 dòng Liên kết chung tích lũy linh hoạt và 1 dòng Tử kỳ thuần bảo vệ.
+          </p>
+        </div>
+
+        <div class="card-grid" style="margin-top: var(--space-xl);">
+          <!-- Product 1: Max Vững Vàng -->
+          <article class="status-card" data-status="ok">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-sm); flex-wrap:wrap;">
+              <div>
+                <span class="chip" data-status="info">Bảo hiểm Liên kết chung</span>
+                <h3 class="subhead" style="margin-top:var(--space-sm);">Techcom Life Max Vững Vàng</h3>
+              </div>
+              <span class="chip">Sản phẩm chủ lực</span>
+            </div>
+            <p style="margin:var(--space-sm) 0 0 0; color:var(--on-surface-variant); font-size:0.9375rem;">
+              Cân bằng bảo vệ quy mô lớn và tích lũy dài hạn từ Quỹ Liên kết chung với lãi suất cam kết tối thiểu (phiên bản FULP2502).
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Bảo vệ tới 310% Số tiền bảo hiểm</strong>; mở rộng tuổi tham gia từ 30 ngày tuổi đến 70 tuổi, bảo vệ tới 100 tuổi.</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Cam kết duy trì hiệu lực 30 năm</strong> nếu đóng đủ và đúng hạn Phí cơ bản trong 5 năm đầu tiên.</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Đóng phí linh hoạt từ năm thứ 4</strong> (bắt buộc 3 năm đầu); được đóng thêm tối đa 5 lần phí cơ bản/năm.</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Thưởng duy trì 50%–200%</strong> phí cơ bản thực đóng trung bình năm vào năm hợp đồng thứ 10, 15, 20.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Product 2: Max Chủ Động -->
+          <article class="status-card" data-status="info">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-sm); flex-wrap:wrap;">
+              <div>
+                <span class="chip" data-status="info">Bảo hiểm Liên kết chung</span>
+                <h3 class="subhead" style="margin-top:var(--space-sm);">Techcom Life Max Chủ Động</h3>
+              </div>
+              <span class="chip" data-status="info">Hoạch định linh hoạt</span>
+            </div>
+            <p style="margin:var(--space-sm) 0 0 0; color:var(--on-surface-variant); font-size:0.9375rem;">
+              Dòng Bảo hiểm Liên kết chung hướng tới khách hàng muốn chủ động điều phối giữa nhu cầu bảo vệ tài chính và mục tiêu tích lũy, đầu tư dài hạn.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Tách bạch bảo vệ và tích lũy</strong> thông qua cơ chế tài khoản Quỹ Liên kết chung.</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Chủ động điều chỉnh kế hoạch</strong> theo từng giai đoạn thu nhập và dự định tương lai của gia đình.</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Kết hợp dễ dàng với 5 sản phẩm bán kèm</strong> để mở rộng quyền lợi y tế và bệnh lý nghiêm trọng.</span>
+              </li>
+            </ul>
+            <p class="field-hint" style="margin-top:var(--space-md);">
+              Lưu ý nghiên cứu: Quy tắc, biểu phí chi tiết của Max Chủ Động cần tra cứu trực tiếp tại cổng sản phẩm Techcom Life trước khi thiết lập hồ sơ.
+            </p>
+          </article>
+
+          <!-- Product 3: Vững Tâm -->
+          <article class="status-card" data-status="watch">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-sm); flex-wrap:wrap;">
+              <div>
+                <span class="chip" data-status="watch">Bảo hiểm Tử kỳ 2026</span>
+                <h3 class="subhead" style="margin-top:var(--space-sm);">Techcom Life Vững Tâm</h3>
+              </div>
+              <span class="chip" data-status="info">Đóng phí định kỳ</span>
+            </div>
+            <p style="margin:var(--space-sm) 0 0 0; color:var(--on-surface-variant); font-size:0.9375rem;">
+              Sản phẩm bảo hiểm Tử kỳ phiên bản đóng phí định kỳ: tập trung thuần túy vào lá chắn bảo vệ sinh mạng trong thời hạn xác định, không gắn yếu tố đầu tư.
+            </p>
+            <ul class="feature-list">
+              <li>
+                <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Chi phí tham gia thấp hơn</strong> đáng kể so với dòng hỗn hợp hoặc liên kết đầu tư ở cùng mệnh giá bảo vệ.</span>
+              </li>
+              <li>
+                <i data-lucide="check-circle-2" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Phù hợp người thu nhập chưa cao hoặc giai đoạn gánh nặng nợ/nuôi con nhỏ</strong> cần mệnh giá bảo vệ cao ngay lập tức.</span>
+              </li>
+              <li>
+                <i data-lucide="info" width="18" height="18" style="color:var(--primary); flex-shrink:0; margin-top:2px;" aria-hidden="true"></i>
+                <span><strong>Đặc điểm nghiệp vụ tử kỳ:</strong> Khi kết thúc thời hạn hợp đồng mà không xảy ra rủi ro, doanh nghiệp không hoàn lại phí tích lũy.</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Visual Mechanism Diagram & Fee Breakdown Chart -->
+        <div class="split-layout" style="margin-top: var(--space-xl);">
+          <div class="diagram-card reveal">
+            <h3 class="subhead" style="margin-bottom:var(--space-xs);">Cơ chế vận hành dòng tiền trong hợp đồng Liên kết chung</h3>
+            <p class="field-hint" style="margin-bottom:var(--space-md);">
+              Hiểu đúng cách từng đồng phí đi vào Giá trị tài khoản trước khi xem bảng minh họa lãi suất.
+            </p>
+            <svg class="diagram-svg" viewBox="0 0 540 360" role="img" aria-label="Sơ đồ dòng tiền hợp đồng bảo hiểm liên kết chung Max Vững Vàng">
+              <defs>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                </marker>
+                <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--on-surface-variant)"></path>
+                </marker>
+              </defs>
+
+              <!-- Step 1: Premium In -->
+              <rect x="16" y="18" width="220" height="66" rx="10" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="1.5"></rect>
+              <text x="30" y="42" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-primary-container)">1. Phí bảo hiểm đóng vào</text>
+              <text x="30" y="62" font-family="var(--font-body)" font-size="12" fill="var(--on-surface)">Phí cơ bản + Phí đóng thêm (tối đa 5×)</text>
+
+              <!-- Arrow to Initial Fee -->
+              <line x1="236" y1="51" x2="296" y2="51" stroke="var(--on-surface-variant)" stroke-width="1.5" marker-end="url(#arrow-slate)"></line>
+              <rect x="302" y="18" width="222" height="66" rx="10" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="316" y="42" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--warning)">Khấu trừ Phí ban đầu</text>
+              <text x="316" y="62" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">Cơ bản: 30% (N1) → 12% → 0% (N11+)</text>
+              <text x="316" y="77" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">Đóng thêm: chỉ 1% (N1–10), 0% (N11+)</text>
+
+              <!-- Arrow down to Account Value -->
+              <line x1="126" y1="84" x2="126" y2="124" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-teal)"></line>
+
+              <!-- Step 2: General Account Pool -->
+              <rect x="16" y="130" width="508" height="92" rx="12" fill="var(--background)" stroke="var(--primary)" stroke-width="2"></rect>
+              <rect x="16" y="130" width="6" height="92" rx="3" fill="var(--tertiary)"></rect>
+              <text x="34" y="156" font-family="var(--font-headline)" font-size="14" font-weight="800" fill="var(--on-surface)">2. Giá trị tài khoản hợp đồng (Quỹ Liên kết chung)</text>
+              <text x="34" y="178" font-family="var(--font-body)" font-size="12" fill="var(--on-surface-variant)">• Hưởng lãi tích lũy hàng tháng (≥ Lãi suất cam kết tối thiểu, đã trừ phí QLQ ≤ 2%/năm)</text>
+              <text x="34" y="198" font-family="var(--font-body)" font-size="12" fill="var(--secondary)" font-weight="700">• Cộng Thưởng duy trì 50%–200% phí cơ bản TB năm tại năm 10, 15, 20 (nếu đủ điều kiện)</text>
+
+              <!-- Arrows down from Account -->
+              <line x1="145" y1="222" x2="145" y2="262" stroke="var(--on-surface-variant)" stroke-width="1.5" marker-end="url(#arrow-slate)"></line>
+              <line x1="395" y1="222" x2="395" y2="262" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-teal)"></line>
+
+              <!-- Step 3A: Monthly Deductions -->
+              <rect x="16" y="268" width="248" height="76" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+              <text x="30" y="292" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-surface)">Khấu trừ hàng tháng</text>
+              <text x="30" y="311" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">• Phí rủi ro (tăng dần theo tuổi)</text>
+              <text x="30" y="328" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)">• Phí QLHĐ: 40k → 50k → 60k/tháng</text>
+
+              <!-- Step 3B: Outputs -->
+              <rect x="278" y="268" width="246" height="76" rx="10" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="1.5"></rect>
+              <text x="292" y="292" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--secondary)">3. Giá trị hoàn lại &amp; Quyền lợi</text>
+              <text x="292" y="311" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">• Bảo vệ tới 310% STBH khi rủi ro</text>
+              <text x="292" y="328" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)">• Hủy sớm (N1–5) trừ phí hủy 100%→20%</text>
+            </svg>
+          </div>
+
+          <div class="card reveal">
+            <h3 class="subhead" style="margin-bottom:var(--space-xs);">Biểu đồ cấu trúc Phí ban đầu &amp; Phí hủy hợp đồng sớm của Max Vững Vàng</h3>
+            <p class="field-hint" style="margin-bottom:var(--space-md);">
+              Phí tập trung ở 5 năm đầu để bù đắp chi phí khai thác — vì vậy rút tiền hoặc hủy hợp đồng trong 3 năm đầu thường nhận lại giá trị hoàn lại rất thấp hoặc bằng 0.
+            </p>
+            <div class="chart-box chart-box--compact">
+              <canvas id="feeChart" aria-label="Biểu đồ tỷ lệ phí ban đầu và phí chấm dứt trước hạn từ năm 1 đến năm 11"></canvas>
+            </div>
+            <p class="field-hint" style="margin-top:var(--space-sm);">
+              Nguồn: Mục V — Tài liệu minh họa bán hàng Techcom Life Max Vững Vàng (FULP2502). Từ năm thứ 6, Phí chấm dứt trước hạn = 0%; Tài khoản đóng thêm luôn miễn phí chấm dứt trước hạn.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE CASH FLOW SIMULATOR (5%, 6%, 7%, 8%) -->
+    <section id="sec-cashflow" class="band">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker">Phần 2 · Công cụ minh họa dòng tiền Max Vững Vàng</span>
+          <h2 class="section-title">So sánh tăng trưởng Giá trị tài khoản theo 4 mức lãi suất 5% – 8%/năm</h2>
+          <p class="lede">
+            Thay đổi mức phí, số năm đóng phí hoặc chọn hồ sơ mẫu để quan sát cách dòng tiền tích lũy và giá trị hoàn lại vận động qua 30 năm, đặt cạnh đường lãi suất cam kết tối thiểu.
+          </p>
+        </div>
+
+        <!-- Presets -->
+        <div class="preset-row" style="margin-top: var(--space-lg);" role="group" aria-label="Hồ sơ mẫu minh họa">
+          <button type="button" class="preset-btn" id="preset-family" aria-pressed="true" onclick="applyPreset('family')">
+            Gia đình trẻ (40 tr/năm · Đóng 10 năm · STBH 2 tỷ)
+          </button>
+          <button type="button" class="preset-btn" id="preset-pdf" aria-pressed="false" onclick="applyPreset('pdf')">
+            Hồ sơ chuẩn PDF (250 tr/năm · Đóng 5 năm · STBH 5 tỷ)
+          </button>
+          <button type="button" class="preset-btn" id="preset-min3" aria-pressed="false" onclick="applyPreset('min3')">
+            Kịch bản đóng tối thiểu 3 năm (250 tr/năm · STBH 5 tỷ)
+          </button>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Left Controls Panel -->
+          <div class="card">
+            <h3 class="subhead" style="margin-bottom:var(--space-md);">Thiết lập thông số minh họa</h3>
+
+            <div class="field">
+              <span class="field-label">Chọn mức lãi suất minh họa (%/năm)</span>
+              <div class="rate-group" role="group" aria-label="Lãi suất minh họa">
+                <button type="button" class="rate-btn" data-rate="5" aria-pressed="false" onclick="selectRate(5)">5%</button>
+                <button type="button" class="rate-btn" data-rate="6" aria-pressed="true" onclick="selectRate(6)">6%</button>
+                <button type="button" class="rate-btn" data-rate="7" aria-pressed="false" onclick="selectRate(7)">7%</button>
+                <button type="button" class="rate-btn" data-rate="8" aria-pressed="false" onclick="selectRate(8)">8%</button>
+              </div>
+              <p class="field-hint">Biểu đồ hiển thị cả 4 đường lãi suất cùng lúc để bạn dễ đối chiếu biên độ.</p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="input-premium">
+                <span>Phí bảo hiểm cơ bản / năm (triệu đ)</span>
+              </label>
+              <div class="input-pair">
+                <input type="range" id="slider-premium" min="15" max="300" step="5" value="40" oninput="onPremiumSlider(this.value)">
+                <input type="number" id="input-premium" min="15" max="300" step="5" value="40" oninput="onPremiumNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="input-sum">
+                <span>Số tiền bảo hiểm — STBH (triệu đ)</span>
+              </label>
+              <div class="input-pair">
+                <input type="range" id="slider-sum" min="500" max="10000" step="250" value="2000" oninput="onSumSlider(this.value)">
+                <input type="number" id="input-sum" min="500" max="10000" step="250" value="2000" oninput="onSumNumber(this.value)">
+              </div>
+              <p class="field-hint">Bảo vệ tối đa lên đến 310% STBH (tương đương <strong id="max-protect-label">6.200 triệu đ</strong>).</p>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="select-pay-years">
+                <span>Thời hạn đóng phí dự kiến</span>
+              </label>
+              <select id="select-pay-years" onchange="onSimParamChange()">
+                <option value="3">3 năm (Tối thiểu bắt buộc)</option>
+                <option value="5">5 năm (Kích hoạt Đảm bảo 30 năm)</option>
+                <option value="10" selected>10 năm (Nhận thưởng mốc năm 10)</option>
+                <option value="15">15 năm (Nhận thưởng mốc 10 &amp; 15)</option>
+                <option value="20">20 năm (Nhận đủ 3 mốc thưởng)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="input-age">
+                <span>Tuổi người được bảo hiểm (năm)</span>
+              </label>
+              <div class="input-pair">
+                <input type="range" id="slider-age" min="20" max="60" step="1" value="32" oninput="onAgeSlider(this.value)">
+                <input type="number" id="input-age" min="20" max="60" step="1" value="32" oninput="onAgeNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="input-topup">
+                <span>Phí đóng thêm / năm (triệu đ — Phí ban đầu chỉ 1%)</span>
+              </label>
+              <div class="input-pair">
+                <input type="range" id="slider-topup" min="0" max="150" step="5" value="0" oninput="onTopupSlider(this.value)">
+                <input type="number" id="input-topup" min="0" max="150" step="5" value="0" oninput="onTopupNumber(this.value)">
+              </div>
+            </div>
+
+            <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap; margin-top:var(--space-md);">
+              <button type="button" class="btn btn--secondary" style="width:100%;" onclick="exportCashflowCsv()">
+                <i data-lucide="download" width="18" height="18" aria-hidden="true"></i>
+                Xuất bảng dòng tiền (.CSV)
+              </button>
+            </div>
+            <p class="inline-msg" id="export-status" role="status" aria-live="polite"></p>
+          </div>
+
+          <!-- Right Output & Chart Panel -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <!-- Summary KPI strip for Selected Rate -->
+            <div class="kpi-grid" style="margin-top:0;">
+              <div class="status-card" data-status="info">
+                <div class="kpi-label">Tổng phí dự kiến đóng</div>
+                <div class="kpi-value" id="kpi-total-paid">400 tr</div>
+                <p class="kpi-note" id="kpi-pay-note">Trong 10 năm đầu</p>
+              </div>
+              <div class="status-card" data-status="ok">
+                <div class="kpi-label">Giá trị tài khoản năm 20 (<span id="kpi-rate-badge">6%</span>)</div>
+                <div class="kpi-value" id="kpi-val-y20">685 tr</div>
+                <p class="kpi-note kpi-note--ok" id="kpi-gain-y20">So với tổng phí đã đóng</p>
+              </div>
+              <div class="status-card" id="kpi-guarantee-card" data-status="ok">
+                <div class="kpi-label">Đảm bảo hiệu lực 30 năm</div>
+                <div class="kpi-value" id="kpi-guarantee-val">Đủ điều kiện</div>
+                <p class="kpi-note" id="kpi-guarantee-note">Đóng đủ ≥ 5 năm đầu</p>
+              </div>
+            </div>
+
+            <!-- Main 4-Rate Chart -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:var(--space-md); flex-wrap:wrap; margin-bottom:var(--space-sm);">
+                <div>
+                  <h3 class="subhead" id="cashflow-chart-title">Diễn biến Giá trị tài khoản ở mức 6%/năm so với các kịch bản 5%, 7%, 8%</h3>
+                  <p class="field-hint">Đơn vị: triệu đồng. Đường đứt nét xám thể hiện Tổng phí đã đóng lũy kế; đường tím đậm là Giá trị đảm bảo tối thiểu.</p>
+                </div>
+                <span class="chip" data-status="info" id="break-even-chip">Hòa vốn dự kiến: Năm 8</span>
+              </div>
+
+              <div class="chart-box">
+                <canvas id="cashflowChart" aria-label="Biểu đồ minh họa dòng tiền Max Vững Vàng theo 4 mức lãi suất 5%, 6%, 7%, 8%"></canvas>
+              </div>
+
+              <div class="callout" style="margin-top:var(--space-md); font-size:0.875rem;">
+                <strong>Lưu ý minh bạch về giả định mô phỏng:</strong> Lãi suất 5%–8%/năm chỉ mang tính minh họa (không đảm bảo), phản ánh kết quả kỳ vọng của Quỹ Liên kết chung sau khi trừ phí quản lý quỹ (≤ 2%/năm). Khoản thưởng duy trì (tại năm 10, 15, 20) được tính khi thời hạn đóng phí kéo dài đến các mốc này; nếu dừng đóng ở năm 5, hợp đồng vẫn hưởng quyền lợi bảo vệ nhờ điều khoản <em>Đảm bảo duy trì hiệu lực đặc biệt đến năm 30</em>.
+              </div>
+            </div>
+
+            <!-- Milestone Comparison Table -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+                <h3 class="subhead">Bảng đối chiếu Giá trị tài khoản tại các mốc năm trọng yếu</h3>
+                <button type="button" class="btn btn--secondary" style="min-height:38px; font-size:0.8125rem;" id="toggle-full-table-btn" onclick="toggleFullTable()">
+                  Xem đủ 30 năm
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Năm HĐ / Tuổi</th>
+                      <th class="num">Lũy kế đóng</th>
+                      <th class="num">Hoàn lại (mức chọn)</th>
+                      <th class="num">5%/năm</th>
+                      <th class="num">6%/năm</th>
+                      <th class="num">7%/năm</th>
+                      <th class="num">8%/năm</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cashflow-table-body"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. HEALTH & MEDICAL RIDERS -->
+    <section id="sec-riders" class="band band--wash">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker">Phần 3 · Hệ sinh thái sản phẩm bổ trợ (Riders)</span>
+          <h2 class="section-title">Gia tăng lá chắn y tế &amp; bệnh lý nghiêm trọng gắn kèm hợp đồng chính</h2>
+          <p class="lede">
+            Sản phẩm chính bảo vệ rủi ro sinh mạng và tích lũy dài hạn, nhưng phần lớn chi phí thực tế trong đời sống đến từ viện phí và điều trị bệnh nặng. Bạn có thể tự phối hợp các sản phẩm bán kèm dưới đây để xem cấu trúc bảo vệ tổng thể.
+          </p>
+        </div>
+
+        <div class="card-grid" style="margin-top: var(--space-xl);">
+          <!-- Rider 1: Infinite Care -->
+          <div class="rider-card" id="rider-card-infinite" data-selected="true">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+                <span class="chip">Thanh toán y tế thực tế</span>
+                <span class="chip" data-status="info" id="badge-infinite">Đang chọn phối hợp</span>
+              </div>
+              <h3 class="subhead">Bảo hiểm Chi phí y tế thực tế 2026 – Infinite Care</h3>
+              <p style="margin:var(--space-sm) 0 0 0; color:var(--on-surface-variant); font-size:0.9375rem;">
+                Chi trả chi phí y tế phát sinh thực tế khi điều trị nội trú/ngoại trú (theo hạn mức chương trình lựa chọn), giúp gia đình tiếp cận dịch vụ bệnh viện chất lượng mà không rút vào quỹ tích lũy.
+              </p>
+            </div>
+            <div style="border-top:var(--card-border); padding-top:var(--space-md); display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span style="font-size:0.875rem; color:var(--on-surface-variant);">Vai trò: <strong>Lá chắn viện phí trực tiếp</strong></span>
+              <button type="button" class="btn btn--secondary" style="min-height:44px;" onclick="toggleRider('infinite')">
+                <span id="btn-text-infinite">Bỏ chọn</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Rider 2: Critical Illness -->
+          <div class="rider-card" id="rider-card-ci" data-selected="true">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+                <span class="chip">Chi trả tiền mặt trọn gói</span>
+                <span class="chip" data-status="info" id="badge-ci">Đang chọn phối hợp</span>
+              </div>
+              <h3 class="subhead">Bảo hiểm Bệnh lý nghiêm trọng (3 kế hoạch)</h3>
+              <p style="margin:var(--space-sm) 0 0 0; color:var(--on-surface-variant); font-size:0.9375rem;">
+                Gồm <strong>Kế hoạch toàn diện</strong>, <strong>Kế hoạch tiêu chuẩn</strong> và <strong>Kế hoạch cho trẻ em</strong>. Chi trả khoản tiền mặt lớn ngay khi chẩn đoán mắc bệnh thuộc danh mục, dùng cho điều trị chuyên sâu hoặc bù đắp thu nhập.
+              </p>
+            </div>
+            <div style="border-top:var(--card-border); padding-top:var(--space-md); display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span style="font-size:0.875rem; color:var(--on-surface-variant);">Vai trò: <strong>Quỹ dự phòng bệnh hiểm nghèo</strong></span>
+              <button type="button" class="btn btn--secondary" style="min-height:44px;" onclick="toggleRider('ci')">
+                <span id="btn-text-ci">Bỏ chọn</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Rider 3: Hospitalization & Surgery -->
+          <div class="rider-card" id="rider-card-hosp" data-selected="false">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+                <span class="chip" data-status="info">Trợ cấp theo ngày</span>
+                <span class="chip" data-status="watch" id="badge-hosp">Chưa chọn</span>
+              </div>
+              <h3 class="subhead">Bảo hiểm Hỗ trợ chi phí Nằm viện và Phẫu thuật</h3>
+              <p style="margin:var(--space-sm) 0 0 0; color:var(--on-surface-variant); font-size:0.9375rem;">
+                Hỗ trợ khoản tiền cố định theo từng ngày nằm viện và ca phẫu thuật. Rất hữu ích cho người làm tự do hoặc gia đình cần khoản tiền mặt trang trải sinh hoạt khi người bệnh nghỉ việc điều trị.
+              </p>
+            </div>
+            <div style="border-top:var(--card-border); padding-top:var(--space-md); display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+              <span style="font-size:0.875rem; color:var(--on-surface-variant);">Vai trò: <strong>Bù đắp thu nhập nằm viện</strong></span>
+              <button type="button" class="btn btn--secondary" style="min-height:44px;" onclick="toggleRider('hosp')">
+                <span id="btn-text-hosp">Thêm vào gói</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual 3-Layer Shield Summary reacting to selected riders -->
+        <div class="card" style="margin-top: var(--space-xl);">
+          <div class="split-layout" style="align-items:center;">
+            <div>
+              <h3 class="subhead">Kiến trúc Lá chắn Bảo vệ 3 Tầng của bạn</h3>
+              <p style="color:var(--on-surface-variant); margin:var(--space-sm) 0 var(--space-md) 0;">
+                Một hợp đồng tối ưu không dồn toàn bộ ngân sách vào quyền lợi tử vong, mà tách lớp để xử lý đúng từng mức độ rủi ro tài chính:
+              </p>
+              <div style="display:flex; flex-direction:column; gap:var(--space-sm);" id="shield-summary-list"></div>
+            </div>
+            <div>
+              <svg class="diagram-svg" viewBox="0 0 460 270" role="img" aria-label="Sơ đồ 3 tầng bảo vệ kết hợp sản phẩm chính và sản phẩm bổ trợ">
+                <!-- Layer 3: Outer Medical -->
+                <rect x="16" y="16" width="428" height="238" rx="16" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5" id="svg-layer-hosp"></rect>
+                <text x="32" y="42" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--on-primary-container)">TẦNG 1 · Y tế thường xuyên &amp; Viện phí</text>
+                <text x="32" y="60" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface-variant)" id="svg-label-t1">Infinite Care + Hỗ trợ Nằm viện &amp; Phẫu thuật</text>
+
+                <!-- Layer 2: Critical Illness -->
+                <rect x="42" y="78" width="376" height="156" rx="14" fill="var(--primary-container)" stroke="var(--tertiary)" stroke-width="1.5" id="svg-layer-ci"></rect>
+                <text x="58" y="104" font-family="var(--font-headline)" font-size="13" font-weight="700" fill="var(--secondary)">TẦNG 2 · Biến cố sức khỏe lớn</text>
+                <text x="58" y="122" font-family="var(--font-body)" font-size="11.5" fill="var(--on-surface)" id="svg-label-t2">Bệnh lý nghiêm trọng (Toàn diện / Tiêu chuẩn / Trẻ em)</text>
+
+                <!-- Layer 1: Core Life Policy -->
+                <rect x="70" y="142" width="320" height="74" rx="12" fill="var(--primary)"></rect>
+                <text x="90" y="172" font-family="var(--font-headline)" font-size="14" font-weight="800" fill="var(--on-primary)">TẦNG 3 · Sản phẩm chính (Trụ cột)</text>
+                <text x="90" y="194" font-family="var(--font-body)" font-size="12" fill="var(--primary-container)">Max Vững Vàng (tới 310% STBH) / Vững Tâm</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GUIDE FOR YOUNG FAMILIES WITH CHILDREN -->
+    <section id="sec-family-guide" class="band">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker">Phần 4 · Hướng dẫn chọn gói cho gia đình có con nhỏ</span>
+          <h2 class="section-title">Ưu tiên bảo vệ thu nhập người trụ cột trước khi tích lũy cho con</h2>
+          <p class="lede">
+            Sai lầm phổ biến nhất của cha mẹ trẻ là mua hợp đồng chính đứng tên con nhỏ trong khi cha mẹ chưa có bảo vệ đầy đủ. Hãy kiểm tra ngân sách chuẩn và lộ trình thiết kế hợp đồng đúng thứ tự ưu tiên.
+          </p>
+        </div>
+
+        <!-- Interactive Budget & Family Configurator -->
+        <div class="split-layout" style="margin-top: var(--space-xl);">
+          <div class="card">
+            <h3 class="subhead" style="margin-bottom:var(--space-md);">Kiểm tra ngưỡng ngân sách an toàn (10% – 15% thu nhập)</h3>
+
+            <div class="field">
+              <label class="field-label" for="input-income">
+                <span>Tổng thu nhập hộ gia đình / năm (triệu đ)</span>
+              </label>
+              <div class="input-pair">
+                <input type="range" id="slider-income" min="150" max="1500" step="25" value="400" oninput="onIncomeSlider(this.value)">
+                <input type="number" id="input-income" min="150" max="1500" step="25" value="400" oninput="onIncomeNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="input-budget">
+                <span>Ngân sách dự kiến đóng bảo hiểm / năm (triệu đ)</span>
+              </label>
+              <div class="input-pair">
+                <input type="range" id="slider-budget" min="10" max="300" step="5" value="48" oninput="onBudgetSlider(this.value)">
+                <input type="number" id="input-budget" min="10" max="300" step="5" value="48" oninput="onBudgetNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field-label" for="select-child-age">
+                <span>Độ tuổi con nhỏ dự kiến tham gia</span>
+              </label>
+              <select id="select-child-age" onchange="updateFamilyGuide()">
+                <option value="0">Dưới 1 tuổi (Tỷ lệ STBH trẻ em: 20%)</option>
+                <option value="1">Từ 1 đến dưới 2 tuổi (Tỷ lệ STBH: 40%)</option>
+                <option value="2" selected>Từ 2 đến dưới 3 tuổi (Tỷ lệ STBH: 60%)</option>
+                <option value="3">Từ 3 đến dưới 4 tuổi (Tỷ lệ STBH: 80%)</option>
+                <option value="4">Từ 4 tuổi trở lên (Tỷ lệ STBH: 100%)</option>
+              </select>
+            </div>
+
+            <!-- Vitals Target / Reference Range Meter -->
+            <div style="margin-top: var(--space-lg); padding-top:var(--space-md); border-top:var(--card-border);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+                <span class="kpi-label">Tỷ lệ phí / thu nhập hiện tại</span>
+                <span class="chip" id="budget-zone-chip">12,0% · Trong ngưỡng khuyến nghị</span>
+              </div>
+
+              <div class="meter-track" aria-hidden="true">
+                <div class="meter-target-band" title="Dải khuyến nghị 10% – 15%"></div>
+                <div class="meter-fill" id="budget-meter-fill" data-zone="ok" style="width: 48%;"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--on-surface-variant); font-family:var(--font-label);">
+                <span>0%</span>
+                <span>10% (Tối thiểu cân đối)</span>
+                <span>15% (Trần an toàn)</span>
+                <span>25%+</span>
+              </div>
+              <p id="budget-advice" style="margin:var(--space-md) 0 0 0; font-size:0.9375rem; color:var(--on-surface);"></p>
+            </div>
+          </div>
+
+          <!-- Recommended Structure & Child Age Scale -->
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="status-card" data-status="ok">
+              <h3 class="subhead">Cấu trúc gói gợi ý cho gia đình có con nhỏ</h3>
+              <p style="margin:var(--space-xs) 0 var(--space-md) 0; color:var(--on-surface-variant); font-size:0.9375rem;" id="family-rec-summary"></p>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Thành phần hợp đồng</th>
+                      <th>Giải pháp Techcom Life</th>
+                      <th>Vai trò cốt lõi</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>1. Sản phẩm chính</strong><br><span style="font-size:0.8125rem; color:var(--on-surface-variant);">Đứng tên Cha/Mẹ (Trụ cột)</span></td>
+                      <td id="rec-main-product"><strong>Max Vững Vàng</strong></td>
+                      <td>Bảo vệ thu nhập 10–15 năm tới (tới 310% STBH) &amp; tích lũy quỹ học vấn đại học cho con.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>2. Bổ trợ cho Cha/Mẹ</strong></td>
+                      <td><strong>Infinite Care + Bệnh lý nghiêm trọng</strong></td>
+                      <td>Giữ nguyên quỹ gia đình nếu trụ cột ốm đau, không bị gián đoạn hợp đồng.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>3. Bổ trợ cho Con nhỏ</strong></td>
+                      <td><strong>Infinite Care + Bệnh lý nghiêm trọng Trẻ em + Nằm viện</strong></td>
+                      <td>Bảo vệ rủi ro viện phí cao ở trẻ nhỏ (sức đề kháng yếu) ngay từ 30 ngày tuổi.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Important Rule from TnC PDF: Child % Sum Assured -->
+            <div class="card">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+                <h3 class="subhead">Quy định tỷ lệ % Số tiền bảo hiểm đối với trẻ em</h3>
+                <span class="chip" data-status="info" id="child-age-chip">Đang chọn: 60% STBH</span>
+              </div>
+              <p class="field-hint" style="margin-bottom:var(--space-md);">
+                Theo Quy tắc, Điều khoản Max Vững Vàng (Điều khoản sản phẩm chính), nếu Người được bảo hiểm là trẻ em dưới 4 tuổi, quyền lợi Tử vong / TTTBVV áp dụng theo tỷ lệ tuổi bảo hiểm:
+              </p>
+              <div class="chart-box chart-box--compact" style="min-height:200px; height:200px;">
+                <canvas id="childScaleChart" aria-label="Biểu đồ tỷ lệ số tiền bảo hiểm theo độ tuổi trẻ em"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Step Pre-Signing Checklist (Persisted via notebookAppApi) -->
+        <div class="card" style="margin-top: var(--space-xl);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <div>
+              <h3 class="subhead">Danh sách 5 điểm tự kiểm tra trước khi ký hợp đồng</h3>
+              <p class="field-hint">Trạng thái đánh dấu của bạn được lưu tự động để tiếp tục nghiên cứu ở lần mở sau.</p>
+            </div>
+            <span class="chip" id="checklist-progress-chip">0 / 5 đã xác nhận</span>
+          </div>
+
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap:var(--space-sm);" id="checklist-grid">
+            <label class="check-item">
+              <input type="checkbox" data-check="0" onchange="onChecklistChange()">
+              <span><strong>Xác định rõ người trụ cột:</strong> Ưu tiên mệnh giá bảo vệ chính cho người tạo ra thu nhập chính của gia đình.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check="1" onchange="onChecklistChange()">
+              <span><strong>Phí đóng nằm trong ngưỡng 10%–15% thu nhập:</strong> Đảm bảo đủ khả năng duy trì ít nhất 3–5 năm đầu không đứt gãy.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check="2" onchange="onChecklistChange()">
+              <span><strong>Đã kiểm tra bảng phí &amp; Giá trị hoàn lại 5 năm đầu:</strong> Hiểu rõ phí ban đầu 30%–12% và phí hủy sớm 100%–20%.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check="3" onchange="onChecklistChange()">
+              <span><strong>Đã kèm quyền lợi y tế / bệnh lý nghiêm trọng:</strong> Phân tách rõ quyền lợi viện phí thực tế (Infinite Care) và quyền lợi sinh mạng.</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" data-check="4" onchange="onChecklistChange()">
+              <span><strong>Đọc kỹ điều khoản loại trừ &amp; thời gian chờ:</strong> Nắm rõ thời gian gia hạn đóng phí (60 ngày) và các bệnh có sẵn.</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CUSTOMER SUPPORT & TRANSPARENT REFERENCES -->
+    <section id="sec-support" class="band band--wash">
+      <div class="container">
+        <div class="reveal">
+          <span class="kicker">Phần 5 · Thông tin &amp; Kênh chăm sóc khách hàng Techcom Life</span>
+          <h2 class="section-title">Tra cứu chính thức, tự thiết lập bảng minh họa và hỗ trợ hợp đồng</h2>
+          <p class="lede">
+            Trước khi quyết định, bạn có thể tự tính phí trực tuyến, đọc toàn văn Quy tắc &amp; Điều khoản hoặc liên hệ trực tiếp bộ phận Dịch vụ khách hàng của Công ty Cổ phần Bảo hiểm Nhân thọ Kỹ Thương.
+          </p>
+        </div>
+
+        <div class="card-grid" style="margin-top: var(--space-xl);">
+          <div class="status-card" data-status="info">
+            <div class="kpi-label">Kênh hỗ trợ trực tiếp</div>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">Tổng đài &amp; Trung tâm Dịch vụ</h3>
+            <ul class="feature-list">
+              <li>
+                <i data-lucide="phone" width="18" height="18" style="color:var(--primary); flex-shrink:0; margin-top:2px;" aria-hidden="true"></i>
+                <span><strong>Hotline (Miễn phí):</strong> <span class="tabular">1800 1266</span></span>
+              </li>
+              <li>
+                <i data-lucide="mail" width="18" height="18" style="color:var(--primary); flex-shrink:0; margin-top:2px;" aria-hidden="true"></i>
+                <span><strong>Email DVKH:</strong> dvkh@techcomlife.com</span>
+              </li>
+              <li>
+                <i data-lucide="map-pin" width="18" height="18" style="color:var(--primary); flex-shrink:0; margin-top:2px;" aria-hidden="true"></i>
+                <span><strong>Trụ sở:</strong> Tòa C5 D'Capitale, 119 Trần Duy Hưng, P. Yên Hòa, TP. Hà Nội</span>
+              </li>
+            </ul>
+            <div style="margin-top:var(--space-md);">
+              <button type="button" class="btn btn--primary" onclick="copyContactInfo()">
+                <i data-lucide="copy" width="16" height="16" aria-hidden="true"></i>
+                Sao chép thông tin liên hệ
+              </button>
+              <p class="inline-msg" id="copy-status" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="status-card" data-status="ok">
+            <div class="kpi-label">Cổng thông tin trực tuyến (techcomlife.com)</div>
+            <h3 class="subhead" style="margin-top:var(--space-xs);">Danh mục tài liệu cần tự tra cứu</h3>
+            <ul class="feature-list">
+              <li>
+                <i data-lucide="calculator" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Công cụ tự thiết lập hợp đồng Max Vững Vàng:</strong> <span style="font-family:var(--font-label); font-size:0.875rem;">techcomlife.com/quick-quote/FULP2502/</span></span>
+              </li>
+              <li>
+                <i data-lucide="trending-up" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Lãi suất Quỹ Liên kết chung &amp; Báo cáo tài chính:</strong> Mục <em>Về chúng tôi → Thông tin quỹ liên kết chung</em> trên <span style="font-family:var(--font-label); font-size:0.875rem;">techcomlife.com</span></span>
+              </li>
+              <li>
+                <i data-lucide="file-text" width="18" height="18" class="feature-icon" aria-hidden="true"></i>
+                <span><strong>Sổ tay khách hàng, Biểu mẫu &amp; Thanh toán phí:</strong> Mục <em>Dịch vụ khách hàng</em> trên <span style="font-family:var(--font-label); font-size:0.875rem;">techcomlife.com</span></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="inline-drawer">
+          <summary>
+            <span>Nguồn tài liệu nghiên cứu &amp; Lưu ý pháp lý sử dụng số liệu</span>
+            <i data-lucide="chevron-down" width="18" height="18" aria-hidden="true"></i>
+          </summary>
+          <div class="prose" style="max-width:none; font-size:0.9375rem;">
+            <p>
+              Toàn bộ thông tin sản phẩm, biểu phí, điều khoản tuổi bảo hiểm và ví dụ minh họa trên trang được tổng hợp từ hệ thống tài liệu nghiên cứu sau:
+            </p>
+            <ul>
+              <li><strong>Techcom Life (techcomlife.com):</strong> Danh mục Giải pháp bảo hiểm (Max Vững Vàng, Max Chủ Động, Vững Tâm và 5 sản phẩm bán kèm) và kênh Dịch vụ khách hàng.</li>
+              <li><strong>Tài liệu Minh họa Bán hàng Max Vững Vàng (Kế hoạch cơ bản, số mẫu K000107270):</strong> Cơ cấu phí ban đầu, phí quản lý hợp đồng, phí chấm dứt trước hạn và số liệu đối chiếu kịch bản 3 năm / 5 năm.</li>
+              <li><strong>Quy tắc, Điều khoản Techcom Life Max Vững Vàng (FULP2502.2025.0927) &amp; Thông tin khách hàng cần lưu ý (V16):</strong> Phê duyệt theo Công văn 15703/BTC-QLBH ngày 09/10/2025 của Bộ Tài chính; thời gian gia hạn 60 ngày và bảng tỷ lệ % STBH trẻ em dưới 4 tuổi.</li>
+              <li><strong>Báo cáo &amp; Hướng dẫn thị trường Bảo hiểm nhân thọ Việt Nam (Vietnam Report / Finhay / Prudential / Generali):</strong> Khung phân loại theo Luật Kinh doanh bảo hiểm 2022, quy tắc ngân sách 10%–15% thu nhập và tiêu chí thiết kế gói bảo vệ cho gia đình có con nhỏ.</li>
+            </ul>
+            <p style="margin-bottom:0; color:var(--on-surface-variant);">
+              Trang này là tài liệu hỗ trợ nghiên cứu độc lập, không thay thế Hợp đồng bảo hiểm chính thức hoặc Tài liệu minh họa bán hàng cá nhân hóa do Chuyên viên Tư vấn phát hành.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // Global state (persisted via notebookAppApi)
+    const appState = {
+      preset: 'family',
+      rate: 6,
+      premium: 40,
+      sumAssured: 2000,
+      payYears: 10,
+      age: 32,
+      topup: 0,
+      showFullTable: false,
+      riders: {
+        infinite: true,
+        ci: true,
+        hosp: false
+      },
+      income: 400,
+      budget: 48,
+      childAge: '2',
+      checks: [false, false, false, false, false]
+    };
+
+    let feeChartInstance = null;
+    let cashflowChartInstance = null;
+    let childScaleChartInstance = null;
+
+    // --- Core Actuarial / Fee Approximation calibrated to Max Vững Vàng PDF ---
+    function simulateMaxVungVang(ratePct, params) {
+      const { premium, sumAssured, payYears, age, topup } = params;
+      const rows = [];
+      let basicAcct = 0;
+      let topupAcct = 0;
+      let totalPaid = 0;
+      const annualRate = ratePct / 100;
+
+      for (let y = 1; y <= 30; y++) {
+        const curAge = age + y - 1;
+        const paidBasic = y <= payYears ? premium : 0;
+        const paidTopup = y <= payYears ? topup : 0;
+        totalPaid += paidBasic + paidTopup;
+
+        // Initial fees from PDF Section V.1
+        const initRateBasic = y === 1 ? 0.30 : y === 2 ? 0.18 : y <= 5 ? 0.12 : y <= 10 ? 0.012 : 0;
+        const initRateTopup = y <= 10 ? 0.01 : 0;
+
+        const netBasic = paidBasic * (1 - initRateBasic);
+        const netTopup = paidTopup * (1 - initRateTopup);
+
+        basicAcct += netBasic;
+        topupAcct += netTopup;
+
+        // Monthly admin fee (triệu đ/year): 480k (Y1-5), 600k (Y6-10), 720k (Y11+)
+        const adminFee = y <= 5 ? 0.48 : y <= 10 ? 0.60 : 0.72;
+
+        // Mortality / risk rate calibrated to PDF (Age 40: ~0.00252, scaling exp(0.082*(age-40)))
+        const riskRate = 0.00252 * Math.exp(0.082 * (curAge - 40));
+        const totalAcctBefore = basicAcct + topupAcct;
+        const netRiskSum = Math.max(0, sumAssured - totalAcctBefore);
+        const riskFee = netRiskSum * riskRate;
+
+        // Persistency bonus at Y10, Y15, Y20 if actively paying through milestone
+        let bonus = 0;
+        if (payYears >= y) {
+          if (y === 10) bonus = premium * 0.50;
+          else if (y === 15) bonus = premium * 1.00;
+          else if (y === 20) bonus = premium * 1.50;
+        }
+
+        // Apply growth (mid-year deduction approximation matching PDF monthly dynamics)
+        const rateUsed = ratePct === 'min'
+          ? (y <= 5 ? 0.035 : y <= 10 ? 0.025 : 0.015)
+          : annualRate;
+
+        // Deduct from basic first, then topup
+        const totalDeduction = adminFee + riskFee;
+        if (basicAcct >= totalDeduction) {
+          basicAcct = (basicAcct - totalDeduction * 0.5) * (1 + rateUsed) - totalDeduction * 0.5 + bonus;
+          topupAcct = topupAcct * (1 + rateUsed);
+        } else {
+          const rem = totalDeduction - basicAcct;
+          basicAcct = bonus;
+          topupAcct = Math.max(0, (topupAcct - rem * 0.5) * (1 + rateUsed) - rem * 0.5);
+        }
+
+        if (basicAcct < 0) basicAcct = 0;
+        if (topupAcct < 0) topupAcct = 0;
+
+        const acctVal = basicAcct + topupAcct;
+
+        // Surrender fee on Basic Account from PDF: 100% (Y1-2), 50% (Y3), 30% (Y4), 20% (Y5), 0% (Y6+)
+        const surRate = y <= 2 ? 1.0 : y === 3 ? 0.5 : y === 4 ? 0.3 : y === 5 ? 0.2 : 0;
+        const surCharge = Math.min(basicAcct, premium * surRate);
+        const surrenderVal = Math.max(0, acctVal - surCharge);
+
+        rows.push({
+          year: y,
+          age: curAge,
+          totalPaid: Math.round(totalPaid),
+          acctVal: Math.round(acctVal),
+          surrenderVal: Math.round(surrenderVal),
+          bonus: Math.round(bonus)
+        });
+      }
+      return rows;
+    }
+
+    function formatTrieu(val) {
+      return new Intl.NumberFormat('vi-VN').format(Math.round(val)) + ' tr';
+    }
+
+    function cssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // --- Render Fee Structure Bar Chart ---
+    function renderFeeChart() {
+      const ctx = document.getElementById('feeChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+
+      const labels = ['Năm 1', 'Năm 2', 'Năm 3', 'Năm 4', 'Năm 5', 'Năm 6–10', 'Năm 11+'];
+      const initFees = [30, 18, 12, 12, 12, 1.2, 0];
+      const surFees = [100, 100, 50, 30, 20, 0, 0];
+
+      if (feeChartInstance) feeChartInstance.destroy();
+      feeChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: 'Phí ban đầu (% Phí cơ bản)',
+              data: initFees,
+              backgroundColor: cssToken('--data-1'),
+              borderRadius: 4
+            },
+            {
+              label: 'Phí chấm dứt trước hạn (% Phí cơ bản)',
+              data: surFees,
+              backgroundColor: cssToken('--data-context'),
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                boxWidth: 12,
+                color: cssToken('--on-surface'),
+                font: { family: "'Be Vietnam Pro', sans-serif", size: 12, weight: '600' }
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(c) { return c.dataset.label + ': ' + c.parsed.y + '%'; }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cssToken('--on-surface-variant'), font: { family: "'Be Vietnam Pro', sans-serif", size: 11 } }
+            },
+            y: {
+              beginAtZero: true,
+              max: 110,
+              grid: { color: cssToken('--outline-variant') },
+              ticks: {
+                color: cssToken('--on-surface-variant'),
+                callback: function(v) { return v + '%'; },
+                font: { family: "'Be Vietnam Pro', sans-serif", size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // --- Render Child Scale Chart ---
+    function renderChildScaleChart() {
+      const ctx = document.getElementById('childScaleChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+
+      const selectedIdx = parseInt(appState.childAge, 10) || 0;
+      const labels = ['< 1 tuổi', '1–2 tuổi', '2–3 tuổi', '3–4 tuổi', '≥ 4 tuổi'];
+      const vals = [20, 40, 60, 80, 100];
+      const bgColors = vals.map(function(_, i) {
+        return i === selectedIdx ? cssToken('--primary') : cssToken('--surface-container');
+      });
+
+      if (childScaleChartInstance) childScaleChartInstance.destroy();
+      childScaleChartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Tỷ lệ % STBH áp dụng',
+            data: vals,
+            backgroundColor: bgColors,
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(c) { return 'Áp dụng: ' + c.parsed.y + '% Số tiền bảo hiểm'; }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: cssToken('--on-surface-variant'), font: { family: "'Be Vietnam Pro', sans-serif", size: 11, weight: '600' } }
+            },
+            y: {
+              beginAtZero: true,
+              max: 110,
+              grid: { color: cssToken('--outline-variant') },
+              ticks: {
+                color: cssToken('--on-surface-variant'),
+                stepSize: 20,
+                callback: function(v) { return v + '%'; }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // --- Update Cash Flow Simulator & Chart ---
+    function updateSimulator() {
+      const params = {
+        premium: appState.premium,
+        sumAssured: appState.sumAssured,
+        payYears: appState.payYears,
+        age: appState.age,
+        topup: appState.topup
+      };
+
+      const s5 = simulateMaxVungVang(5, params);
+      const s6 = simulateMaxVungVang(6, params);
+      const s7 = simulateMaxVungVang(7, params);
+      const s8 = simulateMaxVungVang(8, params);
+      const sMin = simulateMaxVungVang('min', params);
+
+      const seriesMap = { 5: s5, 6: s6, 7: s7, 8: s8 };
+      const activeSeries = seriesMap[appState.rate] || s6;
+
+      // Update max protection label
+      const maxProtEl = document.getElementById('max-protect-label');
+      if (maxProtEl) maxProtEl.textContent = formatTrieu(appState.sumAssured * 3.1).replace(' tr', ' triệu đ');
+
+      // Update KPI cards
+      const totalPaid = activeSeries[29].totalPaid;
+      const y20Val = activeSeries[19].acctVal;
+
+      const elTotalPaid = document.getElementById('kpi-total-paid');
+      const elPayNote = document.getElementById('kpi-pay-note');
+      const elRateBadge = document.getElementById('kpi-rate-badge');
+      const elValY20 = document.getElementById('kpi-val-y20');
+      const elGainY20 = document.getElementById('kpi-gain-y20');
+      const elGuarCard = document.getElementById('kpi-guarantee-card');
+      const elGuarVal = document.getElementById('kpi-guarantee-val');
+      const elGuarNote = document.getElementById('kpi-guarantee-note');
+
+      if (elTotalPaid) elTotalPaid.textContent = formatTrieu(totalPaid);
+      if (elPayNote) elPayNote.textContent = `Trong ${appState.payYears} năm dự kiến`;
+      if (elRateBadge) elRateBadge.textContent = `${appState.rate}%`;
+      if (elValY20) elValY20.textContent = formatTrieu(y20Val);
+
+      if (elGainY20) {
+        const diff = y20Val - totalPaid;
+        elGainY20.textContent = diff >= 0
+          ? `+${formatTrieu(diff)} so với tổng vốn đóng`
+          : `Chênh ${formatTrieu(diff)} (chi phí bảo vệ cao)`;
+      }
+
+      if (elGuarCard && elGuarVal && elGuarNote) {
+        if (appState.payYears >= 5) {
+          elGuarCard.setAttribute('data-status', 'ok');
+          elGuarVal.textContent = 'Đủ điều kiện';
+          elGuarNote.textContent = 'Đóng đủ ≥ 5 năm đầu tiên';
+        } else {
+          elGuarCard.setAttribute('data-status', 'watch');
+          elGuarVal.textContent = 'Chưa kích hoạt';
+          elGuarNote.textContent = 'Cần đóng đủ 5 năm để giữ hiệu lực 30 năm';
+        }
+      }
+
+      // Break-even year check
+      let breakEvenYear = null;
+      for (let i = 0; i < activeSeries.length; i++) {
+        if (activeSeries[i].surrenderVal >= activeSeries[i].totalPaid) {
+          breakEvenYear = activeSeries[i].year;
+          break;
+        }
+      }
+      const beChip = document.getElementById('break-even-chip');
+      if (beChip) {
+        if (breakEvenYear) {
+          beChip.setAttribute('data-status', 'info');
+          beChip.textContent = `Hoàn lại ≥ tổng đóng: Năm ${breakEvenYear}`;
+        } else {
+          beChip.setAttribute('data-status', 'watch');
+          beChip.textContent = 'Chưa vượt tổng vốn trong 30 năm';
+        }
+      }
+
+      const chartTitle = document.getElementById('cashflow-chart-title');
+      if (chartTitle) {
+        chartTitle.textContent = `Diễn biến Giá trị tài khoản ở mức ${appState.rate}%/năm so với các kịch bản 5%, 7%, 8%`;
+      }
+
+      // Render 4-rate Chart.js
+      const ctx = document.getElementById('cashflowChart');
+      if (ctx && typeof Chart !== 'undefined') {
+        const years = activeSeries.map(function(r) { return `N${r.year}`; });
+
+        function buildDataset(rateNum, series, colorHex) {
+          const isSelected = appState.rate === rateNum;
+          return {
+            label: `Lãi suất ${rateNum}%/năm`,
+            data: series.map(function(r) { return r.acctVal; }),
+            borderColor: isSelected ? cssToken('--data-1') : colorHex,
+            backgroundColor: isSelected ? 'color-mix(in srgb, ' + cssToken('--data-1') + ' 12%, transparent)' : 'transparent',
+            borderWidth: isSelected ? 3.5 : 1.75,
+            fill: isSelected,
+            tension: 0.25,
+            pointRadius: isSelected ? 2.5 : 0,
+            pointHoverRadius: 5,
+            order: isSelected ? 1 : 3
+          };
+        }
+
+        const datasets = [
+          buildDataset(8, s8, cssToken('--data-2')),
+          buildDataset(7, s7, cssToken('--data-4')),
+          buildDataset(6, s6, cssToken('--data-3')),
+          buildDataset(5, s5, cssToken('--outline')),
+          {
+            label: 'Cam kết tối thiểu (ước tính)',
+            data: sMin.map(function(r) { return r.acctVal; }),
+            borderColor: cssToken('--on-surface-variant'),
+            borderDash: [4, 4],
+            borderWidth: 1.5,
+            pointRadius: 0,
+            tension: 0.2,
+            order: 4
+          },
+          {
+            label: 'Tổng phí đã đóng lũy kế',
+            data: activeSeries.map(function(r) { return r.totalPaid; }),
+            borderColor: cssToken('--data-context'),
+            borderDash: [6, 3],
+            borderWidth: 2,
+            pointRadius: 0,
+            tension: 0,
+            order: 5
+          }
+        ];
+
+        if (cashflowChartInstance) cashflowChartInstance.destroy();
+        cashflowChartInstance = new Chart(ctx, {
+          type: 'line',
+          data: { labels: years, datasets: datasets },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: {
+                  boxWidth: 14,
+                  color: cssToken('--on-surface'),
+                  font: { family: "'Be Vietnam Pro', sans-serif", size: 11, weight: '600' }
+                }
+              },
+              tooltip: {
+                callbacks: {
+                  title: function(items) {
+                    const idx = items[0].dataIndex;
+                    return `Năm hợp đồng ${idx + 1} (Tuổi ${activeSeries[idx].age})`;
+                  },
+                  label: function(c) {
+                    return `${c.dataset.label}: ${formatTrieu(c.parsed.y)}`;
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: {
+                  maxTicksLimit: 10,
+                  color: cssToken('--on-surface-variant'),
+                  font: { family: "'Be Vietnam Pro', sans-serif", size: 11 }
+                }
+              },
+              y: {
+                beginAtZero: true,
+                grid: { color: cssToken('--outline-variant') },
+                ticks: {
+                  color: cssToken('--on-surface-variant'),
+                  callback: function(v) { return formatTrieu(v); },
+                  font: { family: "'Be Vietnam Pro', sans-serif", size: 11 }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      // Render Milestone Table
+      const tbody = document.getElementById('cashflow-table-body');
+      if (tbody) {
+        const milestoneIndices = appState.showFullTable
+          ? Array.from({ length: 30 }, function(_, idx) { return idx; })
+          : [0, 1, 2, 4, 9, 14, 19, 24, 29];
+
+        let html = '';
+        for (let k = 0; k < milestoneIndices.length; k++) {
+          const i = milestoneIndices[k];
+          const rActive = activeSeries[i];
+          const isBonusYear = (rActive.year === 10 || rActive.year === 15 || rActive.year === 20) && appState.payYears >= rActive.year;
+          const rowClass = isBonusYear ? ' class="row-highlight"' : '';
+          const bonusBadge = isBonusYear ? ` <span class="chip chip--compact">+Thưởng</span>` : '';
+
+          html += `<tr${rowClass}>
+            <td>Năm ${rActive.year} / ${rActive.age}t${bonusBadge}</td>
+            <td class="num">${formatTrieu(rActive.totalPaid)}</td>
+            <td class="num">${formatTrieu(rActive.surrenderVal)}</td>
+            <td class="num">${formatTrieu(s5[i].acctVal)}</td>
+            <td class="num">${formatTrieu(s6[i].acctVal)}</td>
+            <td class="num">${formatTrieu(s7[i].acctVal)}</td>
+            <td class="num">${formatTrieu(s8[i].acctVal)}</td>
+          </tr>`;
+        }
+        tbody.innerHTML = html;
+      }
+    }
+
+    // --- Simulator Input Handlers (Dedicated Slider/Number Pairs) ---
+    function selectRate(r) {
+      appState.rate = r;
+      const btns = document.querySelectorAll('.rate-btn');
+      btns.forEach(function(b) {
+        b.setAttribute('aria-pressed', parseInt(b.dataset.rate, 10) === r ? 'true' : 'false');
+      });
+      updateSimulator();
+      saveState();
+    }
+
+    function clearPresetHighlight() {
+      appState.preset = 'custom';
+      ['preset-family', 'preset-pdf', 'preset-min3'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute('aria-pressed', 'false');
+      });
+    }
+
+    function applyPreset(name) {
+      appState.preset = name;
+      if (name === 'family') {
+        appState.premium = 40;
+        appState.sumAssured = 2000;
+        appState.payYears = 10;
+        appState.age = 32;
+        appState.topup = 0;
+        appState.rate = 6;
+      } else if (name === 'pdf') {
+        appState.premium = 250;
+        appState.sumAssured = 5000;
+        appState.payYears = 5;
+        appState.age = 40;
+        appState.topup = 0;
+        appState.rate = 5;
+      } else if (name === 'min3') {
+        appState.premium = 250;
+        appState.sumAssured = 5000;
+        appState.payYears = 3;
+        appState.age = 40;
+        appState.topup = 0;
+        appState.rate = 5;
+      }
+
+      syncAllSimInputsToState();
+      selectRate(appState.rate);
+
+      ['family', 'pdf', 'min3'].forEach(function(p) {
+        const btn = document.getElementById(`preset-${p}`);
+        if (btn) btn.setAttribute('aria-pressed', p === name ? 'true' : 'false');
+      });
+    }
+
+    function syncAllSimInputsToState() {
+      const pairs = [
+        ['slider-premium', 'input-premium', appState.premium],
+        ['slider-sum', 'input-sum', appState.sumAssured],
+        ['slider-age', 'input-age', appState.age],
+        ['slider-topup', 'input-topup', appState.topup]
+      ];
+      pairs.forEach(function(p) {
+        const s = document.getElementById(p[0]);
+        const n = document.getElementById(p[1]);
+        if (s) s.value = p[2];
+        if (n) n.value = p[2];
+      });
+      const selPay = document.getElementById('select-pay-years');
+      if (selPay) selPay.value = String(appState.payYears);
+    }
+
+    function onPremiumSlider(val) {
+      const v = Math.max(15, Math.min(300, Number(val) || 40));
+      appState.premium = v;
+      const inp = document.getElementById('input-premium');
+      if (inp) inp.value = v;
+      clearPresetHighlight();
+      updateSimulator();
+      saveState();
+    }
+    function onPremiumNumber(val) {
+      const v = Math.max(15, Math.min(300, Number(val) || 40));
+      appState.premium = v;
+      const sld = document.getElementById('slider-premium');
+      if (sld) sld.value = v;
+      clearPresetHighlight();
+      updateSimulator();
+      saveState();
+    }
+
+    function onSumSlider(val) {
+      const v = Math.max(500, Math.min(10000, Number(val) || 2000));
+      appState.sumAssured = v;
+      const inp = document.getElementById('input-sum');
+      if (inp) inp.value = v;
+      clearPresetHighlight();
+      updateSimulator();
+      saveState();
+    }
+    function onSumNumber(val) {
+      const v = Math.max(500, Math.min(10000, Number(val) || 2000));
+      appState.sumAssured = v;
+      const sld = document.getElementById('slider-sum');
+      if (sld) sld.value = v;
+      clearPresetHighlight();
+      updateSimulator();
+      saveState();
+    }
+
+    function onAgeSlider(val) {
+      const v = Math.max(20, Math.min(60, Number(val) || 32));
+      appState.age = v;
+      const inp = document.getElementById('input-age');
+      if (inp) inp.value = v;
+      clearPresetHighlight();
+      updateSimulator();
+      saveState();
+    }
+    function onAgeNumber(val) {
+      const v = Math.max(20, Math.min(60, Number(val) || 32));
+      appState.age = v;
+      const sld = document.getElementById('slider-age');
+      if (sld) sld.value = v;
+      clearPresetHighlight();
+      updateSimulator();
+      saveState();
+    }
+
+    function onTopupSlider(val) {
+      const v = Math.max(0, Math.min(150, Number(val) || 0));
+      appState.topup = v;
+      const inp = document.getElementById('input-topup');
+      if (inp) inp.value = v;
+      clearPresetHighlight();
+      updateSimulator();
+      saveState();
+    }
+    function onTopupNumber(val) {
+      const v = Math.max(0, Math.min(150, Number(val) || 0));
+      appState.topup = v;
+      const sld = document.getElementById('slider-topup');
+      if (sld) sld.value = v;
+      clearPresetHighlight();
+      updateSimulator();
+      saveState();
+    }
+
+    function onSimParamChange() {
+      const selPay = document.getElementById('select-pay-years');
+      if (selPay) appState.payYears = parseInt(selPay.value, 10) || 10;
+      clearPresetHighlight();
+      updateSimulator();
+      saveState();
+    }
+
+    function toggleFullTable() {
+      appState.showFullTable = !appState.showFullTable;
+      const btn = document.getElementById('toggle-full-table-btn');
+      if (btn) btn.textContent = appState.showFullTable ? 'Thu gọn các mốc chính' : 'Xem đủ 30 năm';
+      updateSimulator();
+    }
+
+    // --- Riders Interactive Logic ---
+    function toggleRider(key) {
+      appState.riders[key] = !appState.riders[key];
+      renderRiders();
+      saveState();
+    }
+
+    function renderRiders() {
+      const keys = ['infinite', 'ci', 'hosp'];
+      keys.forEach(function(k) {
+        const active = appState.riders[k];
+        const card = document.getElementById(`rider-card-${k}`);
+        const badge = document.getElementById(`badge-${k}`);
+        const btnText = document.getElementById(`btn-text-${k}`);
+
+        if (card) card.setAttribute('data-selected', active ? 'true' : 'false');
+        if (badge) {
+          badge.textContent = active ? 'Đang chọn phối hợp' : 'Chưa chọn';
+          badge.setAttribute('data-status', active ? 'info' : 'watch');
+        }
+        if (btnText) btnText.textContent = active ? 'Bỏ chọn' : 'Thêm vào gói';
+      });
+
+      const listEl = document.getElementById('shield-summary-list');
+      if (listEl) {
+        const t1Parts = [];
+        if (appState.riders.infinite) t1Parts.push('Infinite Care (Y tế thực tế)');
+        if (appState.riders.hosp) t1Parts.push('Hỗ trợ Nằm viện & Phẫu thuật');
+
+        const t1Html = t1Parts.length
+          ? `<div class="status-card" data-status="ok" style="padding:var(--space-sm) var(--space-md);">
+               <strong>Tầng 1 (Viện phí):</strong> ${t1Parts.join(' + ')}
+             </div>`
+          : `<div class="status-card" data-status="alert" style="padding:var(--space-sm) var(--space-md);">
+               <strong>Tầng 1 (Viện phí):</strong> Chưa có thẻ y tế — chi phí nằm viện sẽ tự chi trả từ tiền túi.
+             </div>`;
+
+        const t2Html = appState.riders.ci
+          ? `<div class="status-card" data-status="ok" style="padding:var(--space-sm) var(--space-md);">
+               <strong>Tầng 2 (Bệnh nặng):</strong> Bảo hiểm Bệnh lý nghiêm trọng giúp bảo toàn tài sản tích lũy.
+             </div>`
+          : `<div class="status-card" data-status="watch" style="padding:var(--space-sm) var(--space-md);">
+               <strong>Tầng 2 (Bệnh nặng):</strong> Chưa bổ sung quỹ tiền mặt khi gặp bệnh hiểm nghèo.
+             </div>`;
+
+        const t3Html = `<div class="status-card" data-status="info" style="padding:var(--space-sm) var(--space-md);">
+             <strong>Tầng 3 (Trụ cột):</strong> Max Vững Vàng (hoặc Vững Tâm) bảo vệ thu nhập và mục tiêu học vấn dài hạn.
+           </div>`;
+
+        listEl.innerHTML = t1Html + t2Html + t3Html;
+      }
+
+      // Sync SVG visual cues
+      const svgT1 = document.getElementById('svg-label-t1');
+      const svgT2 = document.getElementById('svg-label-t2');
+      if (svgT1) {
+        const activeT1 = [];
+        if (appState.riders.infinite) activeT1.push('Infinite Care');
+        if (appState.riders.hosp) activeT1.push('Nằm viện & Phẫu thuật');
+        svgT1.textContent = activeT1.length ? activeT1.join(' + ') : 'Chưa kích hoạt sản phẩm y tế';
+      }
+      if (svgT2) {
+        svgT2.textContent = appState.riders.ci
+          ? 'Bệnh lý nghiêm trọng (Đang kích hoạt)'
+          : 'Chưa kích hoạt Bệnh lý nghiêm trọng';
+      }
+    }
+
+    // --- Family Guide Budget & Child Age Logic ---
+    function onIncomeSlider(val) {
+      const v = Math.max(150, Math.min(1500, Number(val) || 400));
+      appState.income = v;
+      const inp = document.getElementById('input-income');
+      if (inp) inp.value = v;
+      updateFamilyGuide();
+      saveState();
+    }
+    function onIncomeNumber(val) {
+      const v = Math.max(150, Math.min(1500, Number(val) || 400));
+      appState.income = v;
+      const sld = document.getElementById('slider-income');
+      if (sld) sld.value = v;
+      updateFamilyGuide();
+      saveState();
+    }
+
+    function onBudgetSlider(val) {
+      const v = Math.max(10, Math.min(300, Number(val) || 48));
+      appState.budget = v;
+      const inp = document.getElementById('input-budget');
+      if (inp) inp.value = v;
+      updateFamilyGuide();
+      saveState();
+    }
+    function onBudgetNumber(val) {
+      const v = Math.max(10, Math.min(300, Number(val) || 48));
+      appState.budget = v;
+      const sld = document.getElementById('slider-budget');
+      if (sld) sld.value = v;
+      updateFamilyGuide();
+      saveState();
+    }
+
+    function updateFamilyGuide() {
+      const selChild = document.getElementById('select-child-age');
+      if (selChild) appState.childAge = selChild.value;
+
+      const ratio = (appState.budget / appState.income) * 100;
+      const ratioStr = ratio.toFixed(1).replace('.', ',');
+      const pctWidth = Math.min(96, Math.max(4, (ratio / 25) * 100));
+
+      const fill = document.getElementById('budget-meter-fill');
+      const chip = document.getElementById('budget-zone-chip');
+      const advice = document.getElementById('budget-advice');
+      const recSum = document.getElementById('family-rec-summary');
+      const recMain = document.getElementById('rec-main-product');
+
+      if (fill) {
+        fill.style.width = `${pctWidth}%`;
+        if (ratio < 8) fill.setAttribute('data-zone', 'warn');
+        else if (ratio <= 15) fill.setAttribute('data-zone', 'ok');
+        else fill.setAttribute('data-zone', 'alert');
+      }
+
+      if (chip && advice && recSum && recMain) {
+        if (ratio < 8) {
+          chip.setAttribute('data-status', 'watch');
+          chip.textContent = `${ratioStr}% · Ngân sách gọn (Dưới 8%)`;
+          advice.textContent = `Với mức phí ${appState.budget} triệu/năm, ưu tiên dùng Techcom Life Vững Tâm (Tử kỳ) cho người trụ cột để đạt mệnh giá bảo vệ cao nhất, phần còn lại gắn thẻ Infinite Care cho con.`;
+          recMain.innerHTML = '<strong>Techcom Life Vững Tâm</strong> (hoặc Max Vững Vàng cơ bản)';
+        } else if (ratio <= 15) {
+          chip.setAttribute('data-status', 'ok');
+          chip.textContent = `${ratioStr}% · Trong ngưỡng khuyến nghị (10–15%)`;
+          advice.textContent = `Tỷ lệ ${ratioStr}% giúp gia đình cân bằng hoàn hảo: vừa duy trì đều đặn 5–15 năm không áp lực chi tiêu, vừa tích lũy quỹ giáo dục dài hạn.`;
+          recMain.innerHTML = '<strong>Techcom Life Max Vững Vàng</strong>';
+        } else {
+          chip.setAttribute('data-status', 'alert');
+          chip.textContent = `${ratioStr}% · Vượt trần 15% (Cần cân nhắc)`;
+          advice.textContent = `Phí vượt 15% thu nhập dễ tạo áp lực tài chính nếu thu nhập biến động, tăng nguy cơ hủy hợp đồng trước năm thứ 5 (chịu phí hủy 20%–100%). Nên giảm xuống khoảng ${Math.round(appState.income * 0.12)} triệu/năm.`;
+          recMain.innerHTML = '<strong>Max Vững Vàng</strong> (điều chỉnh STBH vừa sức)';
+        }
+
+        const targetMin = Math.round(appState.income * 0.10);
+        const targetMax = Math.round(appState.income * 0.15);
+        recSum.textContent = `Với thu nhập ${appState.income} triệu/năm, dải ngân sách bền vững nằm trong khoảng ${targetMin} – ${targetMax} triệu/năm.`;
+      }
+
+      const childRatios = { '0': '20%', '1': '40%', '2': '60%', '3': '80%', '4': '100%' };
+      const childChip = document.getElementById('child-age-chip');
+      if (childChip) {
+        childChip.textContent = `Đang chọn: ${childRatios[appState.childAge] || '100%'} STBH`;
+      }
+
+      renderChildScaleChart();
+    }
+
+    // --- Checklist Persistence ---
+    function onChecklistChange() {
+      const boxes = document.querySelectorAll('#checklist-grid input[type="checkbox"]');
+      boxes.forEach(function(box) {
+        const idx = parseInt(box.dataset.check, 10);
+        if (!isNaN(idx)) appState.checks[idx] = box.checked;
+      });
+      updateChecklistUI();
+      saveState();
+    }
+
+    function updateChecklistUI() {
+      const boxes = document.querySelectorAll('#checklist-grid input[type="checkbox"]');
+      let count = 0;
+      boxes.forEach(function(box) {
+        const idx = parseInt(box.dataset.check, 10);
+        if (!isNaN(idx)) {
+          box.checked = Boolean(appState.checks[idx]);
+          if (box.checked) count++;
+        }
+      });
+      const chip = document.getElementById('checklist-progress-chip');
+      if (chip) {
+        chip.textContent = `${count} / 5 đã xác nhận`;
+        chip.setAttribute('data-status', count === 5 ? 'info' : 'watch');
+        if (count === 5) chip.removeAttribute('data-status'); // green default chip
+      }
+    }
+
+    // --- CSV Export & Contact Copy ---
+    function exportCashflowCsv() {
+      const params = {
+        premium: appState.premium,
+        sumAssured: appState.sumAssured,
+        payYears: appState.payYears,
+        age: appState.age,
+        topup: appState.topup
+      };
+      const s5 = simulateMaxVungVang(5, params);
+      const s6 = simulateMaxVungVang(6, params);
+      const s7 = simulateMaxVungVang(7, params);
+      const s8 = simulateMaxVungVang(8, params);
+
+      const lines = [
+        'Nam_HD,Tuoi,Luy_ke_dong_trieu,Hoan_lai_muc_chon_trieu,GTTK_5pct,GTTK_6pct,GTTK_7pct,GTTK_8pct'
+      ];
+      const active = appState.rate === 5 ? s5 : appState.rate === 6 ? s6 : appState.rate === 7 ? s7 : s8;
+      for (let i = 0; i < 30; i++) {
+        lines.push([
+          active[i].year,
+          active[i].age,
+          active[i].totalPaid,
+          active[i].surrenderVal,
+          s5[i].acctVal,
+          s6[i].acctVal,
+          s7[i].acctVal,
+          s8[i].acctVal
+        ].join(','));
+      }
+      const csvContent = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'max_vung_vang_minh_hoa.csv'
+        });
+      }
+      const status = document.getElementById('export-status');
+      if (status) status.textContent = 'Đã xuất bảng minh họa dòng tiền 30 năm (.CSV).';
+    }
+
+    function copyContactInfo() {
+      const text = `Techcom Life — Hotline: 1800 1266 | Email: dvkh@techcomlife.com | Website: techcomlife.com | Địa chỉ: Tòa C5 D'Capitale, 119 Trần Duy Hưng, P. Yên Hòa, Hà Nội`;
+      const msg = document.getElementById('copy-status');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+          if (msg) msg.textContent = 'Đã sao chép thông tin liên hệ chính thức vào bộ nhớ tạm.';
+        }).catch(function() {
+          if (msg) msg.textContent = 'Trình duyệt hạn chế sao chép tự động — vui lòng ghi nhận Hotline 1800 1266 hoặc email dvkh@techcomlife.com.';
+        });
+      } else if (msg) {
+        msg.textContent = 'Hotline chính thức: 1800 1266 | Email: dvkh@techcomlife.com.';
+      }
+    }
+
+    // --- State Persistence (notebookAppApi) ---
+    async function saveState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (e) {
+          // Ignore persistence errors silently
+        }
+      }
+    }
+
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.preset === 'string') appState.preset = saved.preset;
+      if ([5, 6, 7, 8].includes(saved.rate)) appState.rate = saved.rate;
+      if (typeof saved.premium === 'number') appState.premium = saved.premium;
+      if (typeof saved.sumAssured === 'number') appState.sumAssured = saved.sumAssured;
+      if (typeof saved.payYears === 'number') appState.payYears = saved.payYears;
+      if (typeof saved.age === 'number') appState.age = saved.age;
+      if (typeof saved.topup === 'number') appState.topup = saved.topup;
+      if (typeof saved.income === 'number') appState.income = saved.income;
+      if (typeof saved.budget === 'number') appState.budget = saved.budget;
+      if (typeof saved.childAge === 'string') appState.childAge = saved.childAge;
+      if (saved.riders && typeof saved.riders === 'object') {
+        appState.riders.infinite = Boolean(saved.riders.infinite);
+        appState.riders.ci = Boolean(saved.riders.ci);
+        appState.riders.hosp = Boolean(saved.riders.hosp);
+      }
+      if (Array.isArray(saved.checks) && saved.checks.length === 5) {
+        appState.checks = saved.checks.map(Boolean);
+      }
+
+      // Sync DOM inputs
+      syncAllSimInputsToState();
+      const sInc = document.getElementById('slider-income');
+      const nInc = document.getElementById('input-income');
+      if (sInc) sInc.value = appState.income;
+      if (nInc) nInc.value = appState.income;
+
+      const sBud = document.getElementById('slider-budget');
+      const nBud = document.getElementById('input-budget');
+      if (sBud) sBud.value = appState.budget;
+      if (nBud) nBud.value = appState.budget;
+
+      const selChild = document.getElementById('select-child-age');
+      if (selChild) selChild.value = appState.childAge;
+
+      ['family', 'pdf', 'min3'].forEach(function(p) {
+        const btn = document.getElementById(`preset-${p}`);
+        if (btn) btn.setAttribute('aria-pressed', p === appState.preset ? 'true' : 'false');
+      });
+
+      const rateBtns = document.querySelectorAll('.rate-btn');
+      rateBtns.forEach(function(b) {
+        b.setAttribute('aria-pressed', parseInt(b.dataset.rate, 10) === appState.rate ? 'true' : 'false');
+      });
+    }
+
+    // --- Scroll Reveal ---
+    function initScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver(function(entries, observer) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        els.forEach(function(el) { obs.observe(el); });
+      } else {
+        els.forEach(function(el) { el.classList.add('is-visible'); });
+      }
+    }
+
+    // --- Initialization ---
+    async function initApp() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (e) {
+          // Proceed with defaults
+        }
+      }
+
+      renderFeeChart();
+      updateSimulator();
+      renderRiders();
+      updateFamilyGuide();
+      updateChecklistUI();
+      initScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
