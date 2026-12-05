@@ -1,0 +1,3011 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="vitals">
+  <title>Cẩm nang Bảo hiểm Nhân thọ &amp; Techcom Life cho Người mới bắt đầu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400;1,700&family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Figtree:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Vitals) */
+      --background: #ffffff;
+      --surface-container-low: #f1f7f8;
+      --surface-container: #e3f1f3;
+      --surface-container-high: #d5e9ec;
+
+      /* Text */
+      --on-surface: #1b2b33;
+      --on-surface-variant: #46585f;
+
+      /* Rules */
+      --outline: #7b9198;
+      --outline-variant: #d5e3e5;
+
+      /* Accents */
+      --primary: #0f7c8a;
+      --on-primary: #ffffff;
+      --primary-container: #e3f1f3;
+      --on-primary-container: #0a5560;
+      --secondary: #1d5e3a;
+      --tertiary: #2e7d4f;
+      --error: #b3261e;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #0f7c8a;
+      --data-2: #2e7d4f;
+      --data-3: #b86e00;
+      --data-4: #5c5fb0;
+      --data-context: #b8c7ca;
+
+      /* Semantic & Focus */
+      --positive: #2e7d4f;
+      --warning: #b86e00;
+      --focus: #0f7c8a;
+
+      /* Fonts (Vietnamese-safe stacks honoring Vitals voice) */
+      --font-headline: 'Be Vietnam Pro', 'Figtree', sans-serif;
+      --font-body: 'Noto Sans', 'Atkinson Hyperlegible', sans-serif;
+      --font-label: 'Be Vietnam Pro', 'Figtree', sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 2.6vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+      --rounded-full: 9999px;
+
+      /* Style effects */
+      --top-bar: 6px solid var(--primary);
+      --status-bar-width: 4px;
+      --card-border: 1px solid var(--outline-variant);
+      --card-lift: 0 1px 2px rgb(27 43 51 / 0.05), 0 6px 16px rgb(27 43 51 / 0.05);
+      --primary-hover: #0b636f;
+      --primary-soft: color-mix(in srgb, var(--primary) 10%, var(--background));
+      --tertiary-soft: color-mix(in srgb, var(--tertiary) 14%, var(--background));
+      --warning-soft: color-mix(in srgb, var(--warning) 12%, var(--background));
+      --error-soft: color-mix(in srgb, var(--error) 10%, var(--background));
+      --range-band-bg: color-mix(in srgb, var(--tertiary) 12%, var(--background));
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-shell {
+      border-top: var(--top-bar);
+      background: var(--background);
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .hero-title {
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.16;
+    }
+    .sub-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .lede {
+      font-size: 1.08em;
+      line-height: 1.62;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: var(--space-md) 0 0;
+    }
+    .body-copy {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .muted-copy {
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .label-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--on-primary-container);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .tabular-num {
+      font-family: var(--font-headline);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+    }
+    .mono-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--tertiary-soft);
+      color: var(--secondary);
+      line-height: 1.3;
+    }
+    .chip[data-status="info"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .chip[data-status="warn"] {
+      background: var(--warning-soft);
+      color: var(--on-surface);
+    }
+    .chip[data-status="alert"] {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+
+    /* Status cards */
+    .status-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .status-card[data-status="ok"] { border-left-color: var(--tertiary); }
+    .status-card[data-status="warn"] { border-left-color: var(--warning); }
+    .status-card[data-status="alert"] { border-left-color: var(--error); }
+
+    .metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .metric-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.875rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .metric-caption {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+    .metric-caption[data-status="ok"] { color: var(--secondary); }
+    .metric-caption[data-status="alert"] { color: var(--error); }
+
+    /* Hero & Navigation */
+    .hero-block {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .progress-track {
+      width: 72px;
+      height: 6px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Navigation Menu Bar */
+    .toc-nav {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .toc-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .toc-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .toc-link {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--card-border);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toc-link:hover {
+      background: var(--surface-container);
+      border-color: var(--primary);
+    }
+    .toc-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: var(--rounded-full);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .toc-link.is-done .toc-num {
+      background: var(--tertiary-soft);
+      color: var(--secondary);
+    }
+
+    /* Card Grids & Panels */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .band-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-head {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .section-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .surface-wash {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .white-panel {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .callout-box {
+      background: var(--primary-container);
+      border-left: var(--status-bar-width) solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      color: var(--on-primary-container);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Split Asymmetric Layouts */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout-rev {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+    .btn-secondary {
+      background: var(--background);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-low);
+    }
+    .btn-tab {
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border: var(--card-border);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn-tab:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Rate Pills for Simulator */
+    .rate-pill-group {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .rate-btn {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .rate-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .rate-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      box-shadow: var(--card-lift);
+    }
+    .rate-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      opacity: 0.88;
+    }
+
+    /* Inputs */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .field-input, .field-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+    }
+    .field-select {
+      padding-right: var(--space-xl);
+    }
+    .field-input:focus, .field-select:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary-container);
+    }
+    .range-slider {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 32px;
+      cursor: pointer;
+    }
+
+    /* 10 Types Explorer Grid */
+    .types-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .type-card-btn {
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+      min-height: 92px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .type-card-btn:hover {
+      background: var(--surface-container-low);
+    }
+    .type-card-btn.is-active {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: inset var(--status-bar-width) 0 0 var(--primary);
+    }
+    .type-card-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-primary-container);
+    }
+    .type-card-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+    .type-card-cat {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Budget Range Visual Bar (Vitals treatment 5) */
+    .budget-meter {
+      position: relative;
+      height: 32px;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .budget-safe-band {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 33.3%;
+      width: 16.7%;
+      background: var(--tertiary-soft);
+      border-left: 2px dashed var(--tertiary);
+      border-right: 2px dashed var(--tertiary);
+    }
+    .budget-marker {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      width: 6px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      transition: left var(--dur-short) var(--ease-out);
+    }
+
+    /* SVG Interactive Diagram */
+    .svg-schematic-wrap {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      overflow-x: auto;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out);
+    }
+    .svg-node:hover rect {
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+    .svg-node.is-active rect {
+      fill: var(--surface-container);
+      stroke: var(--primary);
+      stroke-width: 2.5;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-weight: 700;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-cell {
+      text-align: right;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    tr.is-milestone {
+      background: var(--surface-container-low);
+      font-weight: 600;
+    }
+
+    /* Chart Container */
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 380px;
+      height: 380px;
+    }
+
+    /* Rider Toggle Cards */
+    .rider-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .rider-card:hover {
+      background: var(--surface-container-low);
+    }
+    .rider-card.is-selected {
+      border-color: var(--tertiary);
+      box-shadow: inset var(--status-bar-width) 0 0 var(--tertiary);
+      background: var(--background);
+    }
+    .rider-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .rider-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--outline);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--on-primary);
+      background: var(--background);
+    }
+    .rider-card.is-selected .rider-check {
+      background: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    /* Stepper for e-Claim */
+    .stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .step-btn {
+      text-align: left;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 76px;
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+    .step-btn.is-active {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 -3px 0 var(--primary);
+    }
+
+    /* Checklist & Quiz */
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .check-item input {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--tertiary);
+      flex-shrink: 0;
+    }
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      font-size: 0.9375rem;
+    }
+    .quiz-option:hover { background: var(--surface-container-low); }
+    .quiz-option.is-correct {
+      background: var(--tertiary-soft);
+      border-color: var(--tertiary);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .quiz-option.is-wrong {
+      background: var(--error-soft);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Collapsible details */
+    details.inline-drawer {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.inline-drawer summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      color: var(--on-surface);
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      list-style: none;
+    }
+    details.inline-drawer summary::-webkit-details-marker { display: none; }
+    .drawer-body {
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    /* Divider */
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--outline-variant);
+      margin: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Inline feedback banner */
+    .inline-toast {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secondary);
+      min-height: 1.2em;
+    }
+
+    @media (max-width: 900px) {
+      .split-layout, .split-layout-rev {
+        grid-template-columns: 1fr;
+      }
+      .stepper-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .rate-pill-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stepper-grid {
+        grid-template-columns: 1fr;
+      }
+      .chart-container {
+        min-height: 300px;
+        height: 300px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="page-grid">
+
+      <!-- HERO & NAVIGATION -->
+      <header class="hero-block">
+        <div class="hero-top-row">
+          <span class="chip" data-status="info">
+            <i data-lucide="book-open" style="width:15px;height:15px;" aria-hidden="true"></i>
+            Tài liệu học tập tương tác · Dành cho người mới bắt đầu
+          </span>
+          <div class="progress-pill" aria-live="polite">
+            <span id="progress-text">Đã hoàn thành 0/6 chương</span>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h1 class="hero-title">Bảo hiểm Nhân thọ &amp; Giải pháp Techcom Life từ A đến Z</h1>
+          <p class="lede">
+            Hiểu đúng bản chất lá chắn tài chính trước khi ký hợp đồng: phân biệt 10 loại hình bảo hiểm nhân thọ tại Việt Nam, giải phẫu cấu trúc dòng tiền Liên kết chung, mô phỏng kịch bản lãi suất 5%–8% của Techcom Life Max Vững Vàng, phối hợp sản phẩm bán kèm và quy trình bồi thường e-Claim.
+          </p>
+        </div>
+
+        <!-- Mục lục điều hướng -->
+        <nav class="toc-nav" aria-label="Menu điều hướng nhanh">
+          <div class="toc-header">
+            <span class="label-kicker">MỤC LỤC ĐIỀU HƯỚNG 6 CHƯƠNG</span>
+            <span class="muted-copy" style="font-size:0.82rem;">Nhấn chọn từng phần để di chuyển hoặc đánh dấu đã học ở cuối mỗi chương</span>
+          </div>
+          <div class="toc-links">
+            <a class="toc-link" href="#chuong-1" id="nav-c1"><span class="toc-num">1</span>Khái niệm &amp; 10 Loại hình</a>
+            <a class="toc-link" href="#chuong-2" id="nav-c2"><span class="toc-num">2</span>Giải phẫu &amp; Ví dụ thực tế</a>
+            <a class="toc-link" href="#chuong-3" id="nav-c3"><span class="toc-num">3</span>Mục lục Techcom Life</a>
+            <a class="toc-link" href="#chuong-4" id="nav-c4"><span class="toc-num">4</span>Mô phỏng Dòng tiền 5%–8%</a>
+            <a class="toc-link" href="#chuong-5" id="nav-c5"><span class="toc-num">5</span>Sản phẩm Bán kèm (Riders)</a>
+            <a class="toc-link" href="#chuong-6" id="nav-c6"><span class="toc-num">6</span>Chăm sóc KH &amp; e-Claim</a>
+          </div>
+        </nav>
+
+        <!-- Key Figures Row -->
+        <div class="kpi-grid">
+          <div class="status-card" data-status="info">
+            <span class="metric-label">PHÂN LOẠI LUẬT KDBH 2022</span>
+            <span class="metric-value">3 Loại hình · 5 Hợp đồng</span>
+            <span class="metric-caption">Nhân thọ, Sức khỏe và Phi nhân thọ tách bạch rõ phạm vi bảo vệ</span>
+          </div>
+          <div class="status-card" data-status="ok">
+            <span class="metric-label">NGƯỠNG PHÍ AN TOÀN KHUYẾN NGHỊ</span>
+            <span class="metric-value">10% – 15% thu nhập</span>
+            <span class="metric-caption" data-status="ok">Bảo vệ bền vững, không tạo áp lực tài chính hàng tháng</span>
+          </div>
+          <div class="status-card" data-status="info">
+            <span class="metric-label">BẢO VỆ TỐI ĐA MAX VỮNG VÀNG</span>
+            <span class="metric-value">Lên đến 310% STBH</span>
+            <span class="metric-caption">Tới tuổi 100 · Mở rộng tuổi tham gia từ 30 ngày đến 70 tuổi</span>
+          </div>
+          <div class="status-card" data-status="ok">
+            <span class="metric-label">ĐẢM BẢO DUY TRÌ ĐẶC BIỆT</span>
+            <span class="metric-value">30 Năm hợp đồng</span>
+            <span class="metric-caption" data-status="ok">Giữ hiệu lực khi đóng đủ &amp; đúng hạn 5 năm đầu</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- CHƯƠNG 1 -->
+      <section class="band-section" id="chuong-1">
+        <div class="section-head-row">
+          <div class="section-head">
+            <span class="label-kicker">CHƯƠNG 1 · KHÁI NIỆM CỐT LÕI</span>
+            <h2 class="section-title">Bảo hiểm Nhân thọ là lá chắn rủi ro, không phải kênh làm giàu nhanh</h2>
+            <p class="lede">
+              Trước khi chọn sản phẩm, người mới cần phân biệt khung pháp lý tại Việt Nam và 10 loại hình bảo hiểm nhân thọ phổ biến để tránh mua nhầm mục tiêu.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-c1" onclick="toggleChapterDone('c1')">
+            <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Đánh dấu đã hiểu Chương 1
+          </button>
+        </div>
+
+        <!-- Phân biệt Luật KDBH 2022 -->
+        <div class="surface-wash">
+          <div class="section-head-row">
+            <div>
+              <h3 class="sub-title">Phân loại theo Luật Kinh doanh Bảo hiểm 2022</h3>
+              <p class="muted-copy" style="font-size:0.92rem;">Chọn chế độ xem để đối chiếu 3 loại hình bảo hiểm và 5 loại hợp đồng pháp lý</p>
+            </div>
+            <div class="btn-row" role="tablist" aria-label="Phân loại bảo hiểm">
+              <button type="button" class="btn-tab is-active" id="law-tab-3" onclick="switchLawTab('lines')">3 Loại hình Bảo hiểm</button>
+              <button type="button" class="btn-tab" id="law-tab-5" onclick="switchLawTab('contracts')">5 Loại Hợp đồng</button>
+              <button type="button" class="btn-tab" id="law-tab-myth" onclick="switchLawTab('myths')">Hiểu lầm thường gặp</button>
+            </div>
+          </div>
+          <div id="law-panel" class="card-grid"></div>
+        </div>
+
+        <!-- 10 Loại hình Bảo hiểm Nhân thọ -->
+        <div class="white-panel">
+          <div class="section-head-row">
+            <div>
+              <h3 class="sub-title">Khám phá 10 Loại hình Bảo hiểm Nhân thọ thông dụng tại Việt Nam</h3>
+              <p class="muted-copy" style="font-size:0.92rem;">Nhấn lọc theo nhu cầu hoặc chọn từng thẻ để xem cơ chế chi trả và mức độ phổ biến</p>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-tab is-active" id="filter-all" onclick="filterTypes('all')">Tất cả (10)</button>
+              <button type="button" class="btn-tab" id="filter-protect" onclick="filterTypes('protect')">Bảo vệ</button>
+              <button type="button" class="btn-tab" id="filter-save" onclick="filterTypes('save')">Tích lũy &amp; Giáo dục</button>
+              <button type="button" class="btn-tab" id="filter-invest" onclick="filterTypes('invest')">Đầu tư &amp; Hưu trí</button>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <div class="types-grid" id="types-grid"></div>
+            <div class="status-card" id="type-detail-card" data-status="info">
+              <div class="btn-row" style="justify-content:space-between;">
+                <span class="chip" data-status="info" id="type-detail-cat">Nhóm Bảo vệ</span>
+                <span class="mono-num" style="font-size:0.85rem;color:var(--on-surface-variant);" id="type-detail-num">Loại #02</span>
+              </div>
+              <h4 class="sub-title" id="type-detail-title">2. Bảo hiểm Tử kỳ</h4>
+              <p class="body-copy" id="type-detail-desc"></p>
+              <div style="border-top:1px solid var(--outline-variant);padding-top:var(--space-sm);display:grid;gap:var(--space-xs);">
+                <span class="metric-label">PHÙ HỢP VỚI AI &amp; LƯU Ý THỰC TẾ</span>
+                <p class="muted-copy" style="font-size:0.92rem;" id="type-detail-fit"></p>
+              </div>
+              <div id="type-detail-example" class="callout-box" style="margin-top:var(--space-xs);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 10-15% Income Rule Calculator -->
+        <div class="surface-wash">
+          <div class="split-layout-rev">
+            <div class="white-panel">
+              <h3 class="sub-title">Công cụ ước lượng Ngân sách An toàn (Quy tắc 10% – 15%)</h3>
+              <p class="muted-copy" style="font-size:0.92rem;">
+                Theo khuyến nghị chuyên gia, tổng phí bảo hiểm hàng năm chỉ nên chiếm tối đa 10%–15% thu nhập để đảm bảo duy trì hợp đồng dài hạn từ 10–20 năm.
+              </p>
+              <div class="field-group">
+                <label class="field-label" for="income-number">Thu nhập trung bình hàng tháng của bạn (triệu đồng)</label>
+                <input type="number" id="income-number" class="field-input" min="8" max="300" step="1" value="30" oninput="syncIncomeFromNumber(this.value)">
+                <input type="range" id="income-slider" class="range-slider" min="8" max="200" step="1" value="30" aria-label="Thanh trượt thu nhập hàng tháng" oninput="syncIncomeFromSlider(this.value)">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="budget-ratio-slider">Tỷ lệ thu nhập dự kiến trích lập cho bảo hiểm (%)</label>
+                <input type="range" id="budget-ratio-slider" class="range-slider" min="5" max="30" step="1" value="12" oninput="updateBudgetView(this.value)">
+                <div class="btn-row" style="justify-content:space-between;font-size:0.82rem;color:var(--on-surface-variant);">
+                  <span>5% (Tối giản)</span>
+                  <span style="color:var(--secondary);font-weight:700;">10% – 15% (Vùng chuẩn)</span>
+                  <span>30% (Áp lực cao)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="white-panel">
+              <div class="btn-row" style="justify-content:space-between;">
+                <span class="metric-label">KẾT QUẢ ĐÁNH GIÁ NGÂN SÁCH</span>
+                <span class="chip" id="budget-status-chip">Trong vùng an toàn</span>
+              </div>
+              <div class="kpi-grid">
+                <div class="status-card" data-status="ok" id="budget-card">
+                  <span class="metric-label">PHÍ DỰ KIẾN MỖI NĂM</span>
+                  <span class="metric-value" id="budget-annual">43,2 triệu</span>
+                  <span class="metric-caption" id="budget-monthly">Tương đương 3,6 triệu/tháng</span>
+                </div>
+                <div class="status-card" data-status="info">
+                  <span class="metric-label">KHUNG KHUYẾN NGHỊ 10%–15%</span>
+                  <span class="metric-value" id="budget-range-text">36 – 54 triệu</span>
+                  <span class="metric-caption">Đủ cho 1 Sản phẩm chính + Thẻ sức khỏe</span>
+                </div>
+              </div>
+              <div>
+                <div class="btn-row" style="justify-content:space-between;margin-bottom:var(--space-xs);font-size:0.82rem;color:var(--on-surface-variant);">
+                  <span>0%</span>
+                  <span>Vùng mục tiêu 10%–15%</span>
+                  <span>30%</span>
+                </div>
+                <div class="budget-meter" aria-hidden="true">
+                  <div class="budget-safe-band"></div>
+                  <div class="budget-marker" id="budget-marker" style="left:40%;"></div>
+                </div>
+              </div>
+              <p class="muted-copy" id="budget-advice" style="font-size:0.9rem;"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- CHƯƠNG 2 -->
+      <section class="band-section" id="chuong-2">
+        <div class="section-head-row">
+          <div class="section-head">
+            <span class="label-kicker">CHƯƠNG 2 · CẤU TRÚC &amp; VÍ DỤ THỰC TẾ</span>
+            <h2 class="section-title">Tiền đóng bảo hiểm Liên kết chung đi đâu và sinh lời thế nào?</h2>
+            <p class="lede">
+              Hiểu cơ chế tách bạch giữa Phí ban đầu, Giá trị tài khoản và Chi phí rủi ro giúp bạn giải mã bảng minh họa bán hàng và không bị bất ngờ ở những năm đầu.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-c2" onclick="toggleChapterDone('c2')">
+            <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Đánh dấu đã hiểu Chương 2
+          </button>
+        </div>
+
+        <!-- Interactive SVG Schematic -->
+        <div class="split-layout">
+          <div class="svg-schematic-wrap">
+            <div class="btn-row" style="justify-content:space-between;margin-bottom:var(--space-sm);">
+              <span class="metric-label">SƠ ĐỒ TƯƠNG TÁC · NHẤN VÀO TỪNG KHỐI ĐỂ XEM CHI TIẾT</span>
+              <span class="chip" data-status="info">Cơ chế Universal Life (UL)</span>
+            </div>
+            <svg viewBox="0 0 740 330" width="100%" role="img" aria-label="Sơ đồ dòng chảy tiền trong hợp đồng Bảo hiểm Liên kết chung">
+              <defs>
+                <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--primary)"></path>
+                </marker>
+                <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--outline)"></path>
+                </marker>
+              </defs>
+
+              <!-- Arrows -->
+              <line x1="158" y1="95" x2="212" y2="95" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-teal)"></line>
+              <line x1="286" y1="138" x2="286" y2="196" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"></line>
+              <line x1="364" y1="95" x2="418" y2="95" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-teal)"></line>
+              <line x1="504" y1="142" x2="504" y2="196" stroke="var(--outline)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrow-muted)"></line>
+              <line x1="590" y1="95" x2="625" y2="95" stroke="var(--primary)" stroke-width="2" marker-end="url(#arrow-teal)"></line>
+
+              <!-- Node 1: Premium -->
+              <g class="svg-node is-active" id="node-premium" onclick="selectFlowNode('premium')" tabindex="0" role="button" aria-label="Bước 1: Phí bảo hiểm đóng vào">
+                <rect x="14" y="45" width="142" height="100" rx="12" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <text x="26" y="68" font-size="11" font-weight="700" fill="var(--on-primary-container)">1. ĐÓNG PHÍ</text>
+                <text x="26" y="90" font-size="14" font-weight="700" fill="var(--on-surface)">Phí cơ bản</text>
+                <text x="26" y="109" font-size="12" fill="var(--on-surface-variant)">+ Phí đóng thêm</text>
+                <text x="26" y="128" font-size="11" fill="var(--on-surface-variant)">(Tối đa 5× phí CB)</text>
+              </g>
+
+              <!-- Node 2: Allocation / Initial Fee -->
+              <g class="svg-node" id="node-initial" onclick="selectFlowNode('initial')" tabindex="0" role="button" aria-label="Bước 2: Khấu trừ Phí ban đầu">
+                <rect x="216" y="45" width="146" height="100" rx="12" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <text x="228" y="68" font-size="11" font-weight="700" fill="var(--on-primary-container)">2. PHÂN BỔ</text>
+                <text x="228" y="90" font-size="14" font-weight="700" fill="var(--on-surface)">Trừ Phí ban đầu</text>
+                <text x="228" y="109" font-size="12" fill="var(--on-surface-variant)">N1: 30% · N2: 18%</text>
+                <text x="228" y="128" font-size="12" fill="var(--on-surface-variant)">N3–5: 12% (Mẫu)</text>
+              </g>
+
+              <!-- Sub-node: Expense -->
+              <g class="svg-node" id="node-initial-sub" onclick="selectFlowNode('initial')" tabindex="0" role="button" aria-label="Chi phí khai thác hợp đồng">
+                <rect x="206" y="200" width="166" height="82" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+                <text x="218" y="224" font-size="11" font-weight="700" fill="var(--on-surface-variant)">CHI PHÍ KHAI THÁC</text>
+                <text x="218" y="244" font-size="12" fill="var(--on-surface)">Phát hành, thẩm định</text>
+                <text x="218" y="262" font-size="12" fill="var(--on-surface)">&amp; quản lý vốn ban đầu</text>
+              </g>
+
+              <!-- Node 3: Account Value -->
+              <g class="svg-node" id="node-account" onclick="selectFlowNode('account')" tabindex="0" role="button" aria-label="Bước 3: Giá trị tài khoản và Quỹ Liên kết chung">
+                <rect x="422" y="40" width="166" height="110" rx="12" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <text x="434" y="63" font-size="11" font-weight="700" fill="var(--on-primary-container)">3. QUỸ LIÊN KẾT CHUNG</text>
+                <text x="434" y="86" font-size="14" font-weight="700" fill="var(--on-surface)">Giá trị Tài khoản</text>
+                <text x="434" y="106" font-size="12" fill="var(--secondary)">+ Lãi đầu tư hàng tháng</text>
+                <text x="434" y="125" font-size="12" fill="var(--secondary)">+ Thưởng duy trì N10,15,20</text>
+              </g>
+
+              <!-- Sub-node: Monthly Charges -->
+              <g class="svg-node" id="node-deduct" onclick="selectFlowNode('deduct')" tabindex="0" role="button" aria-label="Bước 4: Khấu trừ hàng tháng">
+                <rect x="412" y="200" width="186" height="92" rx="10" fill="var(--surface-container-low)" stroke="var(--outline-variant)" stroke-width="1.5"></rect>
+                <text x="424" y="224" font-size="11" font-weight="700" fill="var(--error)">4. KHẤU TRỪ HÀNG THÁNG</text>
+                <text x="424" y="244" font-size="12" fill="var(--on-surface)">Phí bảo hiểm rủi ro</text>
+                <text x="424" y="262" font-size="12" fill="var(--on-surface)">+ Phí quản lý hợp đồng</text>
+                <text x="424" y="280" font-size="11" fill="var(--on-surface-variant)">(Tăng dần theo tuổi)</text>
+              </g>
+
+              <!-- Node 5: Payouts -->
+              <g class="svg-node" id="node-payout" onclick="selectFlowNode('payout')" tabindex="0" role="button" aria-label="Bước 5: Chi trả quyền lợi">
+                <rect x="628" y="45" width="98" height="100" rx="12" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <text x="638" y="68" font-size="11" font-weight="700" fill="var(--secondary)">5. CHI TRẢ</text>
+                <text x="638" y="90" font-size="13" font-weight="700" fill="var(--on-surface)">Rủi ro</text>
+                <text x="638" y="109" font-size="12" fill="var(--on-surface-variant)">hoặc</text>
+                <text x="638" y="128" font-size="13" font-weight="700" fill="var(--on-surface)">Hoàn lại</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="status-card" data-status="info" id="flow-detail-card">
+            <span class="chip" data-status="info" id="flow-detail-badge">Bước 1 / 5</span>
+            <h3 class="sub-title" id="flow-detail-title">Phí bảo hiểm cơ bản &amp; Phí đóng thêm</h3>
+            <p class="body-copy" id="flow-detail-body"></p>
+            <div class="callout-box" id="flow-detail-note"></div>
+          </div>
+        </div>
+
+        <!-- Case study Anh A -->
+        <div class="surface-wash">
+          <div class="section-head-row">
+            <div>
+              <span class="chip" data-status="info">Ví dụ thực tế · Hồ sơ minh họa K000107270</span>
+              <h3 class="sub-title" style="margin-top:var(--space-xs);">Hồ sơ Anh A (40 tuổi) tham gia Techcom Life Max Vững Vàng — Kế hoạch Cơ bản</h3>
+            </div>
+            <span class="mono-num" style="font-size:0.875rem;color:var(--on-surface-variant);">Mức thẩm định: Chuẩn · Bảo vệ 60 năm</span>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="status-card" data-status="info">
+              <span class="metric-label">SỐ TIỀN BẢO HIỂM (STBH)</span>
+              <span class="metric-value">5.000.000.000 đ</span>
+              <span class="metric-caption">Tăng bảo vệ đến tuổi 100</span>
+            </div>
+            <div class="status-card" data-status="info">
+              <span class="metric-label">PHÍ CƠ BẢN HÀNG NĂM</span>
+              <span class="metric-value">250.000.000 đ</span>
+              <span class="metric-caption">Đóng 5 năm (hoặc 20,825tr/tháng · 62,5tr/quý)</span>
+            </div>
+            <div class="status-card" data-status="ok">
+              <span class="metric-label">TAI NẠN PHƯƠNG TIỆN CÔNG CỘNG</span>
+              <span class="metric-value">15.000.000.000 đ</span>
+              <span class="metric-caption" data-status="ok">Chi trả STBH + 200% STBH (= 300% STBH)</span>
+            </div>
+            <div class="status-card" data-status="warn">
+              <span class="metric-label">UNG THƯ TUYẾN GIÁP CHƯA TIẾN TRIỂN</span>
+              <span class="metric-value">200.000.000 đ</span>
+              <span class="metric-caption">Tối đa 10% STBH &amp; ≤ 200tr · HĐ vẫn hiệu lực</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sự kiện bảo hiểm (Hồ sơ Anh A)</th>
+                  <th>Giá trị quyền lợi được chi trả</th>
+                  <th>Quy tắc áp dụng &amp; Lưu ý quan trọng</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Tử vong thông thường</strong></td>
+                  <td class="num-cell">Max(GTTK Cơ bản, 5 tỷ) + GTTK Đóng thêm</td>
+                  <td>Xác định tại thời điểm xảy ra sự kiện; hợp đồng chấm dứt sau khi chi trả.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tử vong do tai nạn khác</strong></td>
+                  <td class="num-cell">Quyền lợi tử vong + 5 tỷ (100% STBH)</td>
+                  <td>Tổng nhận tối thiểu 10 tỷ đồng + Giá trị tài khoản đóng thêm (nếu có).</td>
+                </tr>
+                <tr>
+                  <td><strong>Tử vong do tai nạn trên phương tiện công cộng</strong></td>
+                  <td class="num-cell">Quyền lợi tử vong + 10 tỷ (200% STBH)</td>
+                  <td>Tổng bảo vệ lên tới 300% STBH (= 15 tỷ đồng), cộng thêm TTTBVV trước đó lên tới 310%.</td>
+                </tr>
+                <tr>
+                  <td><strong>TTTBVV do Ung thư tuyến giáp tiến triển / nguyên nhân khác</strong></td>
+                  <td class="num-cell">Max(GTTK Cơ bản, 5 tỷ) + GTTK Đóng thêm</td>
+                  <td>Áp dụng khi NĐBH thỏa định nghĩa TTTBVV trước Ngày kỷ niệm năm HĐ đạt 75 tuổi.</td>
+                </tr>
+                <tr>
+                  <td><strong>TTTBVV do Ung thư tuyến giáp chưa tiến triển</strong></td>
+                  <td class="num-cell">200.000.000 đ</td>
+                  <td>Chi trả tối đa 10% STBH và không vượt quá 200 triệu/NĐBH; chi trả 1 lần, HĐ tiếp tục hiệu lực.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- CHƯƠNG 3 -->
+      <section class="band-section" id="chuong-3">
+        <div class="section-head-row">
+          <div class="section-head">
+            <span class="label-kicker">CHƯƠNG 3 · MỤC LỤC SẢN PHẨM TECHCOM LIFE</span>
+            <h2 class="section-title">Hệ sinh thái Techcom Life và danh mục 3 sản phẩm chính</h2>
+            <p class="lede">
+              Công ty Cổ phần Bảo hiểm Nhân thọ Kỹ Thương (Techcom Life) được Bộ Tài chính cấp phép ngày 16/07/2025 (Số 100/GP/KDBH) với vốn điều lệ 1.300 tỷ đồng, trực thuộc hệ sinh thái Techcombank.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-c3" onclick="toggleChapterDone('c3')">
+            <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Đánh dấu đã hiểu Chương 3
+          </button>
+        </div>
+
+        <!-- Master Product Directory Switcher -->
+        <div class="white-panel">
+          <div class="section-head-row">
+            <h3 class="sub-title">Chọn từng sản phẩm chính để xem thông số &amp; đối tượng phù hợp</h3>
+            <div class="btn-row">
+              <button type="button" class="btn-tab is-active" id="prod-tab-mvv" onclick="selectProduct('mvv')">Techcom Life Max Vững Vàng</button>
+              <button type="button" class="btn-tab" id="prod-tab-mcd" onclick="selectProduct('mcd')">Techcom Life Max Chủ Động</button>
+              <button type="button" class="btn-tab" id="prod-tab-vt" onclick="selectProduct('vt')">Techcom Life Vững Tâm</button>
+            </div>
+          </div>
+
+          <div class="split-layout" id="product-detail-wrap">
+            <div class="status-card" data-status="info" id="product-main-card">
+              <div class="btn-row" style="justify-content:space-between;">
+                <span class="chip" data-status="info" id="prod-type-chip">Sản phẩm Liên kết chung</span>
+                <span class="chip" id="prod-tag-chip">Sản phẩm chủ lực</span>
+              </div>
+              <h4 class="section-title" style="font-size:1.5rem;" id="prod-name">Techcom Life Max Vững Vàng</h4>
+              <p class="body-copy" id="prod-summary"></p>
+              <ul id="prod-highlights" style="margin:0;padding-left:var(--space-lg);display:grid;gap:var(--space-xs);"></ul>
+            </div>
+
+            <div class="surface-wash" style="padding:var(--space-md);">
+              <span class="metric-label">THÔNG SỐ QUY TẮC &amp; ĐIỀU KHOẢN NỔI BẬT</span>
+              <div id="prod-specs" style="display:grid;gap:var(--space-sm);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exclusions Drawer (Inline Progressive Disclosure) -->
+        <details class="inline-drawer">
+          <summary>
+            <span>Tra cứu Điều khoản Loại trừ cốt lõi (Techcom Life Max Vững Vàng — Phiên bản FULP2502)</span>
+            <span class="chip" data-status="alert">Cần đọc trước khi ký</span>
+          </summary>
+          <div class="drawer-body">
+            <div class="split-layout">
+              <div class="status-card" data-status="alert">
+                <span class="metric-label">LOẠI TRỪ ÁP DỤNG CHO TỬ VONG</span>
+                <ul style="margin:0;padding-left:var(--space-lg);display:grid;gap:var(--space-xs);font-size:0.92rem;">
+                  <li>Tự tử hoặc hậu quả tự tử không thành trong vòng <strong>24 tháng</strong> kể từ Ngày hiệu lực/Ngày khôi phục hiệu lực gần nhất.</li>
+                  <li>Hành vi phạm tội (theo kết luận cơ quan có thẩm quyền) của Bên mua bảo hiểm, Người được bảo hiểm hoặc Người thụ hưởng gây ra cho NĐBH.</li>
+                  <li>Vi phạm hành chính giao thông nghiêm trọng: đi bộ vào cao tốc, đi vào đường cấm/ngược chiều, quá tốc độ quy định, lùi xe trái quy định, vượt đèn đỏ/không chấp hành hiệu lệnh.</li>
+                  <li>Tham gia bạo loạn, đánh nhau, nổi dậy, biểu tình hoặc đình công bất hợp pháp, khủng bố.</li>
+                </ul>
+              </div>
+              <div class="status-card" data-status="alert">
+                <span class="metric-label">LOẠI TRỪ ÁP DỤNG CHO TTTBVV</span>
+                <ul style="margin:0;padding-left:var(--space-lg);display:grid;gap:var(--space-xs);font-size:0.92rem;">
+                  <li><strong>Bệnh có sẵn</strong> chưa được kê khai và chưa được Techcom Life chấp nhận bảo hiểm.</li>
+                  <li>Điều khiển phương tiện giao thông có nồng độ cồn trong máu/hơi thở vượt ngưỡng quy định của Bộ Y tế tại thời điểm xảy ra sự kiện.</li>
+                  <li>Sử dụng trái phép ma túy, chất gây nghiện, chất độc, thuốc kích thích không theo chỉ định bác sĩ.</li>
+                  <li>Hoạt động nguy hiểm (huấn luyện vũ trang, lặn bình khí, nhảy dù, leo núi, đua xe, quyền anh, săn bắn) hoặc hàng không phi thương mại; nhiễm HIV/AIDS (trừ nhân viên y tế/công an đang thi hành nhiệm vụ).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- CHƯƠNG 4 -->
+      <section class="band-section" id="chuong-4">
+        <div class="section-head-row">
+          <div class="section-head">
+            <span class="label-kicker">CHƯƠNG 4 · CÔNG CỤ MINH HỌA DÒNG TIỀN THẬT</span>
+            <h2 class="section-title">Mô phỏng dòng tiền Techcom Life Max Vững Vàng (5% – 8%)</h2>
+            <p class="lede">
+              Quan sát tác động của lãi suất minh họa 5%, 6%, 7% và 8% lên Giá trị tài khoản qua 40 năm hợp đồng, đối chiếu trực tiếp với Bảng Giá trị đảm bảo (Lãi suất cam kết tối thiểu) trích từ Hồ sơ Anh A.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-c4" onclick="toggleChapterDone('c4')">
+            <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Đánh dấu đã hiểu Chương 4
+          </button>
+        </div>
+
+        <div class="surface-wash">
+          <!-- Presets & 4 Interest Rates -->
+          <div class="split-layout-rev">
+            <div class="white-panel">
+              <div class="field-group">
+                <span class="field-label">1. Chọn mức Lãi suất minh họa Quỹ Liên kết chung</span>
+                <div class="rate-pill-group" role="radiogroup" aria-label="Chọn lãi suất minh họa">
+                  <button type="button" class="rate-btn" id="rate-btn-5" onclick="setSimRate(5)">
+                    <span>5%</span><span class="rate-sub">Thận trọng</span>
+                  </button>
+                  <button type="button" class="rate-btn is-active" id="rate-btn-6" onclick="setSimRate(6)">
+                    <span>6%</span><span class="rate-sub">Cân bằng</span>
+                  </button>
+                  <button type="button" class="rate-btn" id="rate-btn-7" onclick="setSimRate(7)">
+                    <span>7%</span><span class="rate-sub">Kỳ vọng</span>
+                  </button>
+                  <button type="button" class="rate-btn" id="rate-btn-8" onclick="setSimRate(8)">
+                    <span>8%</span><span class="rate-sub">Tích cực</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="sim-preset">2. Hồ sơ mẫu (hoặc tùy chỉnh bên dưới)</label>
+                <select id="sim-preset" class="field-select" onchange="applySimPreset(this.value)">
+                  <option value="anhA">Hồ sơ Anh A (40 tuổi · STBH 5 tỷ · Phí 250tr/năm · 5 năm)</option>
+                  <option value="young">Gia đình trẻ (30 tuổi · STBH 2 tỷ · Phí 80tr/năm · 10 năm)</option>
+                  <option value="mid">Tích lũy trung hạn (35 tuổi · STBH 3 tỷ · Phí 150tr/năm · 15 năm)</option>
+                </select>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="sim-premium">Phí bảo hiểm cơ bản hàng năm (triệu đồng)</label>
+                <input type="number" id="sim-premium" class="field-input" min="20" max="500" step="10" value="250" oninput="syncPremiumFromNumber(this.value)">
+                <input type="range" id="sim-premium-slider" class="range-slider" min="20" max="500" step="10" value="250" aria-label="Thanh trượt phí bảo hiểm cơ bản" oninput="syncPremiumFromSlider(this.value)">
+              </div>
+
+              <div class="kpi-grid" style="grid-template-columns:1fr 1fr;">
+                <div class="field-group">
+                  <label class="field-label" for="sim-pay-years">Số năm đóng phí</label>
+                  <select id="sim-pay-years" class="field-select" onchange="runCashflowSim()">
+                    <option value="5" selected>5 năm (Tối thiểu)</option>
+                    <option value="10">10 năm</option>
+                    <option value="15">15 năm</option>
+                    <option value="20">20 năm</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sim-sa-mult">Số tiền bảo hiểm (STBH)</label>
+                  <select id="sim-sa-mult" class="field-select" onchange="runCashflowSim()">
+                    <option value="20" selected>20× Phí CB (5 tỷ với 250tr)</option>
+                    <option value="30">30× Phí CB (Ưu tiên bảo vệ)</option>
+                    <option value="15">15× Phí CB (Ưu tiên tích lũy)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="sim-topup">Phí đóng thêm mỗi năm (triệu đồng · tối đa 5× phí CB)</label>
+                <input type="number" id="sim-topup" class="field-input" min="0" max="500" step="10" value="0" oninput="syncTopupFromNumber(this.value)">
+                <input type="range" id="sim-topup-slider" class="range-slider" min="0" max="300" step="10" value="0" aria-label="Thanh trượt phí đóng thêm" oninput="syncTopupFromSlider(this.value)">
+              </div>
+
+              <label class="check-item" style="font-size:0.875rem;">
+                <input type="checkbox" id="sim-stepdown" onchange="runCashflowSim()">
+                <span>Áp dụng kịch bản thận trọng từ Năm 21: giảm về Lãi suất cam kết tối thiểu (như ghi chú Tài liệu minh họa)</span>
+              </label>
+            </div>
+
+            <!-- Simulator Output & Chart -->
+            <div class="white-panel">
+              <div class="btn-row" style="justify-content:space-between;">
+                <div>
+                  <h3 class="sub-title" id="sim-chart-title">Dòng tiền tích lũy ở mức lãi suất 6%/năm so với Giá trị đảm bảo</h3>
+                  <p class="muted-copy" style="font-size:0.85rem;" id="sim-chart-subtitle">Vùng nền xanh nhạt đánh dấu 30 năm Đảm bảo duy trì hiệu lực đặc biệt (đóng đủ 5 năm đầu)</p>
+                </div>
+                <button type="button" class="btn btn-secondary" onclick="exportCashflowCsv()" style="min-height:40px;padding:var(--space-xs) var(--space-md);font-size:0.85rem;">
+                  <i data-lucide="download" style="width:15px;height:15px;" aria-hidden="true"></i>
+                  Xuất CSV
+                </button>
+              </div>
+
+              <!-- 4 KPI Outputs -->
+              <div class="kpi-grid">
+                <div class="status-card" data-status="info">
+                  <span class="metric-label">TỔNG PHÍ ĐÃ ĐÓNG</span>
+                  <span class="metric-value" id="sim-out-paid">1.250 triệu</span>
+                  <span class="metric-caption" id="sim-out-sa">STBH: 5.000 triệu đ</span>
+                </div>
+                <div class="status-card" data-status="ok">
+                  <span class="metric-label">GIÁ TRỊ TK NĂM 20</span>
+                  <span class="metric-value" id="sim-out-y20">—</span>
+                  <span class="metric-caption" data-status="ok" id="sim-out-y20-sub">Đã qua 3 mốc thưởng duy trì</span>
+                </div>
+                <div class="status-card" data-status="info">
+                  <span class="metric-label">GIÁ TRỊ TK NĂM 30</span>
+                  <span class="metric-value" id="sim-out-y30">—</span>
+                  <span class="metric-caption" id="sim-out-y30-sub">Cuối giai đoạn Đảm bảo 30 năm</span>
+                </div>
+                <div class="status-card" data-status="ok" id="sim-out-break-card">
+                  <span class="metric-label">ĐIỂM HÒA VỐN / DUY TRÌ</span>
+                  <span class="metric-value" id="sim-out-break">—</span>
+                  <span class="metric-caption" id="sim-out-break-sub">So sánh GTTK với Tổng phí đã đóng</span>
+                </div>
+              </div>
+
+              <!-- Chart Canvas -->
+              <div class="chart-container" id="cashflow-chart-wrap">
+                <canvas id="cashflow-chart" aria-label="Biểu đồ minh họa dòng tiền Techcom Life Max Vững Vàng"></canvas>
+              </div>
+              <div id="csv-feedback" class="inline-toast" aria-live="polite"></div>
+            </div>
+          </div>
+
+          <!-- Collapsible Full Year-by-Year Cashflow Table -->
+          <details class="inline-drawer" open>
+            <summary>
+              <span>Bảng dòng tiền chi tiết từng năm (Năm 1 – Năm 40 · Đơn vị: triệu đồng)</span>
+              <span class="chip" data-status="info" id="table-mode-badge">Bao gồm số liệu gốc Bảng 2.2 (Năm 1–28)</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="table-wrap" style="max-height:380px;overflow-y:auto;">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Năm HĐ / Tuổi</th>
+                      <th class="num-cell">Phí đóng năm</th>
+                      <th class="num-cell">Tổng phí lũy kế</th>
+                      <th class="num-cell">Phí đem đầu tư</th>
+                      <th class="num-cell" id="col-rate-header">GTTK (Lãi 6%)</th>
+                      <th class="num-cell">Giá trị hoàn lại (6%)</th>
+                      <th class="num-cell">GTTK Đảm bảo (Min)</th>
+                      <th>Mốc hợp đồng</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cashflow-tbody"></tbody>
+                </table>
+              </div>
+              <p class="muted-copy" style="font-size:0.82rem;">
+                Ghi chú phương pháp: Với hồ sơ mặc định (Anh A, 40 tuổi, STBH 5 tỷ, phí 250 triệu/năm đóng 5 năm), cột <em>GTTK Đảm bảo (Min)</em> trích nguyên bản từ Bảng 2.2 Tài liệu minh họa K000107270 (đạt 1.045,32 triệu ở Năm 5 và giảm dần còn 69,00 triệu ở Năm 28). Biểu phí ban đầu áp dụng 30% (Năm 1), 18% (Năm 2), 12% (Năm 3–5), 2% (Năm 6+) và phí đóng thêm 2%. Mức 5%–8% mang tính minh họa dựa trên chi phí rủi ro tăng theo tuổi, chưa cộng phần Thưởng duy trì năm 10, 15, 20 và có thể thay đổi theo lãi suất thực tế Quỹ Liên kết chung.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- CHƯƠNG 5 -->
+      <section class="band-section" id="chuong-5">
+        <div class="section-head-row">
+          <div class="section-head">
+            <span class="label-kicker">CHƯƠNG 5 · SẢN PHẨM BÁN KÈM (RIDERS)</span>
+            <h2 class="section-title">Lắp ghép Sản phẩm Bán kèm để bảo vệ trọn vẹn Sức khỏe &amp; Thu nhập</h2>
+            <p class="lede">
+              Sản phẩm chính bảo vệ sinh mạng và tích lũy dài hạn; Sản phẩm bán kèm (Riders) giúp thanh toán viện phí thực tế, trợ cấp nằm viện và chi trả tiền mặt ngay khi mắc bệnh lý nghiêm trọng.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-c5" onclick="toggleChapterDone('c5')">
+            <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Đánh dấu đã hiểu Chương 5
+          </button>
+        </div>
+
+        <div class="split-layout">
+          <div>
+            <div class="btn-row" style="justify-content:space-between;margin-bottom:var(--space-sm);">
+              <span class="metric-label">CHỌN CÁC SẢN PHẨM BÁN KÈM TECHCOM LIFE (5 GÓI)</span>
+              <span class="chip" data-status="info" id="rider-count-chip">Đã chọn 3/5 gói</span>
+            </div>
+            <div class="card-grid" id="riders-grid"></div>
+          </div>
+
+          <div class="surface-wash">
+            <div>
+              <span class="metric-label">KIỂM TRA LÁ CHẮN TRƯỚC 4 TÌNH HUỐNG RỦI RO</span>
+              <h3 class="sub-title" style="margin-top:var(--space-xs);">Mô phỏng khi biến cố xảy ra với bộ hợp đồng bạn vừa ghép</h3>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-tab is-active" id="scen-hosp" onclick="selectScenario('hosp')">Ốm đau nhập viện</button>
+              <button type="button" class="btn-tab" id="scen-surg" onclick="selectScenario('surg')">Phẫu thuật</button>
+              <button type="button" class="btn-tab" id="scen-ci" onclick="selectScenario('ci')">Bệnh lý nghiêm trọng</button>
+              <button type="button" class="btn-tab" id="scen-death" onclick="selectScenario('death')">Tử vong / TTTBVV</button>
+            </div>
+            <div class="status-card" id="scenario-result-card" data-status="ok">
+              <span class="chip" id="scenario-badge">Được bảo vệ toàn diện</span>
+              <h4 class="sub-title" id="scenario-title"></h4>
+              <p class="body-copy" id="scenario-desc"></p>
+              <div id="scenario-coverage-list" style="display:grid;gap:var(--space-xs);padding-top:var(--space-xs);border-top:1px solid var(--outline-variant);"></div>
+            </div>
+            <div class="callout-box">
+              <strong style="font-size:0.9rem;">Lưu ý về Phí Sản phẩm Bán kèm (Mục 9.7 Tài liệu minh họa)</strong>
+              <span style="font-size:0.875rem;">Phí sản phẩm bán kèm có thể được điều chỉnh theo rủi ro y tế/tuổi tác, nhưng chỉ áp dụng vào Ngày kỷ niệm năm hợp đồng và Techcom Life phải thông báo bằng văn bản trước 3 tháng.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <hr class="section-divider">
+
+      <!-- CHƯƠNG 6 -->
+      <section class="band-section" id="chuong-6">
+        <div class="section-head-row">
+          <div class="section-head">
+            <span class="label-kicker">CHƯƠNG 6 · CHĂM SÓC KHÁCH HÀNG &amp; THỰC HÀNH</span>
+            <h2 class="section-title">Quy trình giải quyết quyền lợi e-Claim, Quản lý hợp đồng &amp; Kênh hỗ trợ</h2>
+            <p class="lede">
+              Nắm rõ quy trình bồi thường minh bạch, quyền hạn 60 ngày gia hạn đóng phí và danh sách kiểm tra trước khi đặt bút ký hợp đồng.
+            </p>
+          </div>
+          <button type="button" class="btn btn-secondary" id="done-btn-c6" onclick="toggleChapterDone('c6')">
+            <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Đánh dấu đã hiểu Chương 6
+          </button>
+        </div>
+
+        <!-- e-Claim 4-step Interactive Stepper -->
+        <div class="surface-wash">
+          <div>
+            <h3 class="sub-title">Quy trình Giải quyết Quyền lợi Bảo hiểm &amp; e-Claim (4 Bước)</h3>
+            <p class="muted-copy" style="font-size:0.92rem;">Nhấn vào từng bước để xem hồ sơ cần chuẩn bị và quyền lợi pháp lý của khách hàng</p>
+          </div>
+          <div class="stepper-grid" role="tablist" aria-label="Quy trình e-Claim">
+            <button type="button" class="step-btn is-active" id="step-btn-1" onclick="selectClaimStep(1)">
+              <span class="label-kicker">BƯỚC 1</span>
+              <strong>Chuẩn bị chứng từ</strong>
+            </button>
+            <button type="button" class="step-btn" id="step-btn-2" onclick="selectClaimStep(2)">
+              <span class="label-kicker">BƯỚC 2</span>
+              <strong>Nộp hồ sơ e-Claim</strong>
+            </button>
+            <button type="button" class="step-btn" id="step-btn-3" onclick="selectClaimStep(3)">
+              <span class="label-kicker">BƯỚC 3</span>
+              <strong>Thẩm định minh bạch</strong>
+            </button>
+            <button type="button" class="step-btn" id="step-btn-4" onclick="selectClaimStep(4)">
+              <span class="label-kicker">BƯỚC 4</span>
+              <strong>Chi trả &amp; Bảo vệ lãi</strong>
+            </button>
+          </div>
+          <div class="status-card" data-status="info" id="claim-step-panel"></div>
+        </div>
+
+        <!-- Contract Management + Channels -->
+        <div class="split-layout">
+          <div class="white-panel">
+            <h3 class="sub-title">Quản lý Hợp đồng &amp; Quyền lợi Người tham gia</h3>
+            <div class="status-card" data-status="ok">
+              <span class="metric-label">THỜI GIAN GIA HẠN ĐÓNG PHÍ</span>
+              <span class="metric-value" style="font-size:1.35rem;">60 Ngày</span>
+              <span class="metric-caption">Tính từ ngày đến hạn đóng phí hoặc ngày GTTK không đủ khấu trừ hàng tháng. Hợp đồng vẫn giữ hiệu lực trong thời gian này.</span>
+            </div>
+            <div class="status-card" data-status="info">
+              <span class="metric-label">LINH HOẠT ĐIỀU CHỈNH (ĐIỀU 7.3.2)</span>
+              <span class="metric-value" style="font-size:1.2rem;">Thay đổi STBH từ Năm thứ 04</span>
+              <span class="metric-caption">Bên mua bảo hiểm có thể yêu cầu bằng văn bản giảm Số tiền bảo hiểm kể từ Năm hợp đồng thứ 04 trở đi (đảm bảo không thấp hơn mức tối thiểu).</span>
+            </div>
+            <div class="status-card" data-status="warn">
+              <span class="metric-label">NGHĨA VỤ KÊ KHAI TRUNG THỰC</span>
+              <span class="metric-caption" style="color:var(--on-surface);">Kê khai chính xác tiền sử bệnh lý và thông tin cá nhân là cơ sở để hợp đồng không bị hủy bỏ và quyền lợi được chi trả đầy đủ khi có sự kiện bảo hiểm.</span>
+            </div>
+          </div>
+
+          <div class="white-panel">
+            <h3 class="sub-title">Kênh Chăm sóc Khách hàng Chính thức Techcom Life</h3>
+            <p class="muted-copy" style="font-size:0.9rem;">Lưu lại các kênh liên hệ chính thức (thanh toán phí, tra cứu Sổ tay khách hàng, Báo cáo quỹ Liên kết chung và hỗ trợ hợp đồng):</p>
+            <div style="display:grid;gap:var(--space-sm);">
+              <div class="status-card" data-status="info" style="padding:var(--space-sm) var(--space-md);">
+                <div class="btn-row" style="justify-content:space-between;">
+                  <div>
+                    <span class="metric-label">TỔNG ĐÀI DỊCH VỤ KHÁCH HÀNG</span>
+                    <div class="mono-num" style="font-size:1.15rem;font-weight:700;">1800 1266</div>
+                  </div>
+                  <button type="button" class="btn-tab" onclick="copyText('1800 1266', 'Số tổng đài 1800 1266')">Sao chép</button>
+                </div>
+              </div>
+              <div class="status-card" data-status="info" style="padding:var(--space-sm) var(--space-md);">
+                <div class="btn-row" style="justify-content:space-between;">
+                  <div>
+                    <span class="metric-label">EMAIL CHĂM SÓC KHÁCH HÀNG</span>
+                    <div class="mono-num" style="font-size:1rem;font-weight:600;">dvkh@techcomlife.com</div>
+                  </div>
+                  <button type="button" class="btn-tab" onclick="copyText('dvkh@techcomlife.com', 'Email dvkh@techcomlife.com')">Sao chép</button>
+                </div>
+              </div>
+              <div class="status-card" data-status="info" style="padding:var(--space-sm) var(--space-md);">
+                <span class="metric-label">CỔNG THÔNG TIN &amp; TỰ TÍNH PHÍ</span>
+                <div style="font-size:0.9rem;">Website: <strong class="mono-num">www.techcomlife.com</strong></div>
+                <div style="font-size:0.84rem;color:var(--on-surface-variant);">Công cụ thiết kế kế hoạch: <span class="mono-num">www.techcomlife.com/quick-quote/FULP2502/</span></div>
+                <div style="font-size:0.84rem;color:var(--on-surface-variant);">Báo cáo Quỹ Liên kết chung: <span class="mono-num">www.techcomlife.com/ve-chung-toi/bao-cao-quy-lien-ket-chung-13</span></div>
+              </div>
+              <div class="status-card" data-status="info" style="padding:var(--space-sm) var(--space-md);">
+                <span class="metric-label">TRỤ SỞ CHÍNH &amp; ĐẠI LÝ TỔ CHỨC</span>
+                <div style="font-size:0.875rem;"><strong>Techcom Life:</strong> Tòa C5 D'Capitale, 119 Trần Duy Hưng, phường Yên Hòa, TP. Hà Nội.</div>
+                <div style="font-size:0.875rem;"><strong>Đại lý tổ chức (Techcombank):</strong> Số 6 phố Quang Trung, phường Cửa Nam, TP. Hà Nội.</div>
+              </div>
+            </div>
+            <div id="copy-feedback" class="inline-toast" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <!-- Interactive Beginner Quiz & Pre-signing Checklist -->
+        <div class="surface-wash">
+          <div class="split-layout">
+            <div class="white-panel">
+              <div class="btn-row" style="justify-content:space-between;">
+                <h3 class="sub-title">Trắc nghiệm nhanh cho Người mới</h3>
+                <span class="chip" id="quiz-score-chip">Điểm: 0/4</span>
+              </div>
+              <div id="quiz-container" style="display:grid;gap:var(--space-md);"></div>
+            </div>
+
+            <div class="white-panel">
+              <div class="btn-row" style="justify-content:space-between;">
+                <h3 class="sub-title">Checklist Trước khi Ký Hợp đồng</h3>
+                <button type="button" class="btn-tab" id="reset-progress-btn" onclick="handleResetProgress(this)">Đặt lại tiến độ</button>
+              </div>
+              <p class="muted-copy" style="font-size:0.875rem;">Đánh dấu từng mục đã kiểm tra (tiến độ được tự động lưu cho lần mở sau):</p>
+              <div id="checklist-container" style="display:grid;gap:var(--space-sm);"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <strong>Nguồn tài liệu tham khảo &amp; Lưu ý miễn trừ</strong>
+        <p style="margin:0;">
+          Nội dung được tổng hợp có hệ thống từ: <em>Tài liệu minh họa bán hàng Techcom Life Max Vững Vàng (K000107270)</em>; <em>Quy tắc, Điều khoản Sản phẩm Bảo hiểm Liên kết chung Techcom Life Max Vững Vàng (FULP2502.2025.0927)</em>; <em>Thông tin khách hàng cần lưu ý (UL5-V16)</em>; <em>Danh mục Giải pháp bảo hiểm &amp; Chăm sóc khách hàng Techcom Life (techcomlife.com)</em>; và tài liệu tổng quan thị trường bảo hiểm nhân thọ Việt Nam (Generali, Prudential, Báo cáo nghiên cứu 2026).
+        </p>
+        <p style="margin:0;">
+          Tài liệu phục vụ mục đích học tập và mô phỏng kiến thức tài chính cá nhân cho người mới bắt đầu. Các con số dòng tiền ở mức 5%–8% mang tính chất minh họa và không phải cam kết lợi nhuận tương lai; quyền lợi hợp đồng thực tế tuân theo Quy tắc và Điều khoản chính thức tại thời điểm phát hành.
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. STATE & DATA DEFINITIONS (Backtick template literals for safety)
+    // =========================================================================
+    const appState = {
+      completedChapters: [],
+      checklistDone: [],
+      quizAnswers: {},
+      selectedTypeId: 2,
+      typeFilter: 'all',
+      lawTab: 'lines',
+      selectedFlowNode: 'premium',
+      selectedProduct: 'mvv',
+      simRate: 6,
+      selectedRiders: ['infinite_care', 'ci_full', 'hospital'],
+      selectedScenario: 'hosp',
+      selectedClaimStep: 1
+    };
+
+    const LAW_TABS = {
+      lines: [
+        {
+          title: `1. Bảo hiểm Nhân thọ`,
+          badge: `Bảo vệ con người dài hạn`,
+          status: `info`,
+          desc: `Bảo vệ trước rủi ro liên quan đến tính mạng, tuổi thọ (tử vong, thương tật toàn bộ vĩnh viễn, sống đến hết thời hạn) và thường kết hợp yếu tố tích lũy hoặc đầu tư dài hạn.`
+        },
+        {
+          title: `2. Bảo hiểm Sức khỏe`,
+          badge: `Chi phí y tế & tai nạn`,
+          status: `ok`,
+          desc: `Hỗ trợ chi phí khám chữa bệnh, nằm viện, phẫu thuật, thai sản hoặc tai nạn. Có thể mua độc lập hoặc đính kèm làm sản phẩm bán kèm trong hợp đồng nhân thọ.`
+        },
+        {
+          title: `3. Bảo hiểm Phi nhân thọ`,
+          badge: `Tài sản & trách nhiệm`,
+          status: `warn`,
+          desc: `Bảo hiểm tài sản (nhà cửa, xe cơ giới, hàng hóa) và trách nhiệm dân sự. Hợp đồng thường ngắn hạn theo từng năm và chỉ bồi thường khi xảy ra tổn thất tài sản.`
+        }
+      ],
+      contracts: [
+        {
+          title: `Hợp đồng Bảo hiểm Nhân thọ`,
+          badge: `Luật KDBH 2022`,
+          status: `info`,
+          desc: `Giao kết dài hạn bảo vệ sinh mạng, tuổi thọ người được bảo hiểm. Người mua phải có quyền lợi có thể được bảo hiểm tại thời điểm ký.`
+        },
+        {
+          title: `Hợp đồng Bảo hiểm Sức khỏe`,
+          badge: `Luật KDBH 2022`,
+          status: `ok`,
+          desc: `Thanh toán chi phí y tế thực tế hoặc trợ cấp y tế theo hạn mức khi người được bảo hiểm ốm đau, bệnh tật hoặc tai nạn.`
+        },
+        {
+          title: `HĐ Tài sản · TNDS · Khác & Hỗn hợp`,
+          badge: `Luật KDBH 2022`,
+          status: `info`,
+          desc: `Gồm hợp đồng bảo hiểm tài sản, trách nhiệm dân sự, loại khác và cho phép kết hợp thành Hợp đồng bảo hiểm hỗn hợp (ví dụ: nhân thọ có tích lũy/đầu tư).`
+        }
+      ],
+      myths: [
+        {
+          title: `Hiểu lầm 1: Mua bảo hiểm để làm giàu`,
+          badge: `Thực tế`,
+          status: `alert`,
+          desc: `Bảo hiểm nhân thọ sinh ra để dự phòng rủi ro tài chính lớn bất ngờ, không phải công cụ làm giàu nhanh. Hãy tách bạch quỹ bảo vệ và quỹ đầu tư độc lập.`
+        },
+        {
+          title: `Hiểu lầm 2: Rút tiền lúc nào cũng đủ vốn`,
+          badge: `Thực tế`,
+          status: `alert`,
+          desc: `Những năm đầu phí ban đầu và phí chấm dứt trước hạn cao khiến giá trị hoàn lại thấp hơn tổng phí đã đóng. Bảo hiểm nhân thọ là cam kết dài hạn.`
+        },
+        {
+          title: `Hiểu lầm 3: Mua theo lời người quen`,
+          badge: `Thực tế`,
+          status: `ok`,
+          desc: `Không nên mua vì nể nang. Cần đối chiếu phạm vi bảo vệ, điều khoản loại trừ, thời gian chờ và giới hạn ngân sách trong mức 10%–15% thu nhập.`
+        }
+      ]
+    };
+
+    const TEN_TYPES = [
+      {
+        id: 1,
+        cat: `protect`,
+        catLabel: `Nhóm Quyền lợi Sống`,
+        name: `1. Bảo hiểm Sinh kỳ`,
+        desc: `Nghiệp vụ bảo hiểm cho sự tiếp tục sống của người được bảo hiểm trong một thời hạn nhất định. Nếu còn sống đến hết hạn hợp đồng, doanh nghiệp chi trả số tiền thỏa thuận.`,
+        fit: `Đã được quy định trong Luật Kinh doanh bảo hiểm Việt Nam, nhưng hiện nay đa số công ty ít triển khai riêng lẻ mà lồng ghép vào bảo hiểm hỗn hợp.`,
+        example: `Ví dụ: Hợp đồng 15 năm chi trả toàn bộ khoản tích lũy nếu người tham gia còn sống tại thời điểm đáo hạn.`
+      },
+      {
+        id: 2,
+        cat: `protect`,
+        catLabel: `Nhóm Bảo vệ thuần túy`,
+        name: `2. Bảo hiểm Tử kỳ`,
+        desc: `Chi trả tiền bảo hiểm cho người thụ hưởng nếu người được bảo hiểm tử vong trong một thời hạn nhất định. Hết thời hạn mà còn sống sẽ không có giá trị hoàn lại.`,
+        fit: `Phí tham gia thấp nhưng số tiền bảo hiểm rất cao; phù hợp người trụ cột cần lá chắn sinh mạng tối đa trong giai đoạn có nợ vay hoặc con nhỏ (ví dụ: Techcom Life Vững Tâm).`,
+        example: `Ví dụ: Người cha 32 tuổi đóng phí thấp hàng năm để bảo vệ khoản thu nhập 3 tỷ đồng trong 15 năm cho con học xong đại học.`
+      },
+      {
+        id: 3,
+        cat: `protect`,
+        catLabel: `Nhóm Bảo vệ dài hạn`,
+        name: `3. Bảo hiểm Trọn đời`,
+        desc: `Bảo vệ người được bảo hiểm khi tử vong vào bất kỳ thời điểm nào trong suốt cuộc đời sau khi hợp đồng có hiệu lực.`,
+        fit: `Cho phép chủ động chọn thời hạn đóng phí 10, 20 hoặc 30 năm; sau thời gian này không cần đóng thêm nhưng vẫn được bảo vệ trọn đời.`,
+        example: `Ví dụ: Đóng phí 20 năm và duy trì quyền lợi bảo vệ di sản thừa kế cho gia đình đến suốt đời.`
+      },
+      {
+        id: 4,
+        cat: `save`,
+        catLabel: `Nhóm Kết hợp`,
+        name: `4. Bảo hiểm Hỗn hợp`,
+        desc: `Kết hợp cả nghiệp vụ sinh kỳ và tử kỳ trong một hợp đồng: chi trả nếu gặp rủi ro tử vong và cũng chi trả tích lũy nếu sống đến ngày đáo hạn.`,
+        fit: `Là dòng sản phẩm truyền thống giúp vừa bảo vệ gia đình, vừa rèn luyện kỷ luật tiết kiệm an toàn với kế hoạch tài chính rõ ràng.`,
+        example: `Ví dụ: Kế hoạch 15 năm bảo vệ sinh mạng ngay từ ngày đầu và nhận lại quỹ tiết kiệm khi kết thúc hợp đồng.`
+      },
+      {
+        id: 5,
+        cat: `save`,
+        catLabel: `Nhóm Dòng tiền định kỳ`,
+        name: `5. Bảo hiểm Trả tiền định kỳ`,
+        desc: `Chi trả quyền lợi theo từng kỳ thỏa thuận (hàng năm hoặc định kỳ) nếu người được bảo hiểm sống đến các mốc thời hạn quy định trong hợp đồng.`,
+        fit: `Phù hợp người muốn nhận dòng tiền đều đặn ở giai đoạn nhất định thay vì nhận một lần khi đáo hạn.`,
+        example: `Ví dụ: Nhận khoản tiền mặt định kỳ 3 năm/lần hoặc hàng năm kể từ mốc tuổi 60.`
+      },
+      {
+        id: 6,
+        cat: `protect`,
+        catLabel: `Nhóm Bảo vệ toàn diện`,
+        name: `6. Bảo hiểm Bảo vệ`,
+        desc: `Đóng vai trò lá chắn trước các rủi ro đe dọa tính mạng, thương tật và giảm gánh nặng viện phí khi ốm đau, bệnh hiểm nghèo.`,
+        fit: `Ưu tiên hàng đầu cho người trụ cột gia đình muốn chuyển giao rủi ro tài chính y tế và thu nhập sang công ty bảo hiểm.`,
+        example: `Ví dụ: Hợp đồng bảo vệ kết hợp trợ cấp nằm viện và quỹ chi trả bệnh hiểm nghèo nhiều giai đoạn.`
+      },
+      {
+        id: 7,
+        cat: `save`,
+        catLabel: `Nhóm Tích lũy`,
+        name: `7. Bảo hiểm Tích lũy`,
+        desc: `Giúp xây dựng quỹ tài chính dự phòng có kỷ luật thông qua lãi suất tích lũy ổn định và các khoản thưởng duy trì hợp đồng.`,
+        fit: `Phù hợp gia đình có thói quen tiết kiệm an toàn và muốn thực hiện các kế hoạch lớn trong 10–20 năm tới.`,
+        example: `Ví dụ: Trích 10% thu nhập mỗi năm để vừa có quỹ bảo vệ vừa tích lũy khoản vốn mua nhà hoặc kinh doanh.`
+      },
+      {
+        id: 8,
+        cat: `save`,
+        catLabel: `Nhóm Giáo dục`,
+        name: `8. Bảo hiểm Giáo dục`,
+        desc: `Thiết kế chuyên biệt cho quỹ học vấn đại học hoặc du học của con, đảm bảo kế hoạch học tập của trẻ vẫn vững vàng ngay cả khi cha mẹ gặp rủi ro.`,
+        fit: `Dành cho phụ huynh muốn tạo quỹ học vấn có tính đảm bảo cho con từ nhỏ, thường đi kèm quyền lợi miễn đóng phí khi cha mẹ gặp biến cố.`,
+        example: `Ví dụ: Chuẩn bị quỹ đại học cho bé từ 1 tuổi đến năm 18 tuổi, kèm thưởng thành tích học tập.`
+      },
+      {
+        id: 9,
+        cat: `invest`,
+        catLabel: `Nhóm Đầu tư (ULIP/ILP)`,
+        name: `9. Bảo hiểm Đầu tư`,
+        desc: `Tách biệt rõ yếu tố bảo vệ an toàn và đầu tư linh hoạt (gồm Liên kết chung và Liên kết đơn vị). Đây là dòng sản phẩm hiện đại được lựa chọn nhiều nhất hiện nay.`,
+        fit: `Phù hợp người muốn bảo vệ cao tới tuổi 100 đồng thời hưởng kết quả đầu tư từ Quỹ Liên kết chung (có lãi suất cam kết tối thiểu) hoặc quỹ thị trường. (Ví dụ: Techcom Life Max Vững Vàng).`,
+        example: `Ví dụ: Đóng phí 5–15 năm vào sản phẩm Liên kết chung để bảo vệ 5 tỷ đồng và linh hoạt đóng thêm khi có khoản thưởng.`
+      },
+      {
+        id: 10,
+        cat: `invest`,
+        catLabel: `Nhóm Hưu trí`,
+        name: `10. Bảo hiểm Hưu trí`,
+        desc: `Giúp tạo nguồn thu nhập ổn định bổ sung cho lương hưu sau độ tuổi lao động, đảm bảo cuộc sống an nhàn khi về già.`,
+        fit: `Phù hợp người từ 30–50 tuổi chủ động chuẩn bị tài chính tuổi hưu, không phụ thuộc hoàn toàn vào con cái hay bảo hiểm xã hội.`,
+        example: `Ví dụ: Tích lũy từ tuổi 35 để nhận thu nhập hưu trí bổ sung đều đặn từ tuổi 60 trở đi.`
+      }
+    ];
+
+    const FLOW_NODES = {
+      premium: {
+        badge: `Bước 1 / 5 · Dòng tiền đầu vào`,
+        title: `Phí bảo hiểm cơ bản & Phí đóng thêm`,
+        body: `Bên mua bảo hiểm đóng Phí cơ bản theo định kỳ Năm, Nửa năm, Quý hoặc Tháng để duy trì Số tiền bảo hiểm. Sau khi đóng đủ Phí cơ bản và phí sản phẩm bán kèm, bạn có thể đóng thêm tối đa 5 lần Phí bảo hiểm cơ bản theo năm để tăng tốc tích lũy.`,
+        note: `Gợi ý cho người mới: Đóng phí định kỳ theo Năm thường tối ưu và thuận tiện hơn theo dõi so với đóng từng tháng.`
+      },
+      initial: {
+        badge: `Bước 2 / 5 · Phân bổ vào tài khoản`,
+        title: `Khấu trừ Phí ban đầu theo tỷ lệ từng năm`,
+        body: `Trong những năm đầu, công ty khấu trừ Phí ban đầu để bù đắp chi phí khai thác, thẩm định và phát hành hợp đồng. Phần còn lại mới được đưa vào Giá trị tài khoản. Với hồ sơ minh họa Max Vững Vàng, năm 1 khấu trừ 30% (70% đem đầu tư), năm 2 khấu trừ 18% (82% đầu tư), và năm 3–5 khấu trừ 12% (88% đầu tư).`,
+        note: `Điểm mấu chốt: Phí ban đầu giảm mạnh từ năm 3 trở đi — đó là lý do rút tiền trong 1–3 năm đầu sẽ chịu chênh lệch lớn.`
+      },
+      account: {
+        badge: `Bước 3 / 5 · Sinh lời & Thưởng duy trì`,
+        title: `Quỹ Liên kết chung & Giá trị Tài khoản`,
+        body: `Tiền sau khấu trừ phí ban đầu được gộp vào Quỹ Liên kết chung (tách riêng khỏi quỹ chủ sở hữu của Techcom Life). Giá trị tài khoản được tính lãi hàng tháng theo Lãi suất công bố thực tế, nhưng luôn đảm bảo không thấp hơn Lãi suất cam kết tối thiểu. Ngoài ra, Max Vững Vàng còn có Thưởng duy trì hợp đồng vào Ngày kỷ niệm Năm HĐ lần thứ 10, 15 và 20.`,
+        note: `Lãi suất tích lũy = Max(Lãi suất công bố của Quỹ Liên kết chung, Lãi suất cam kết tối thiểu).`
+      },
+      deduct: {
+        badge: `Bước 4 / 5 · Chi phí duy trì bảo vệ`,
+        title: `Khấu trừ hàng tháng (Phí rủi ro & Phí quản lý hợp đồng)`,
+        body: `Mỗi tháng, hợp đồng trích từ Giá trị tài khoản hai khoản: (1) Phí bảo hiểm rủi ro để chi trả cho lá chắn sinh mạng/tai nạn (tăng dần theo tuổi tác) và (2) Phí quản lý hợp đồng. Nếu đóng đủ và đúng hạn Phí cơ bản trong 5 năm đầu, Max Vững Vàng kích hoạt "Đảm bảo duy trì hiệu lực hợp đồng đặc biệt" trọn 30 năm đầu ngay cả khi tài khoản không đủ trừ phí.`,
+        note: `Ở tuổi cao (sau 60 tuổi), phí rủi ro tăng nhanh; nếu chỉ đóng 5 năm ở mức lãi suất tối thiểu, tài khoản sẽ giảm dần nếu không có lãi suất tốt hoặc đóng thêm.`
+      },
+      payout: {
+        badge: `Bước 5 / 5 · Kết quả quyền lợi`,
+        title: `Chi trả Quyền lợi Rủi ro hoặc Giá trị Hoàn lại`,
+        body: `Khi xảy ra sự kiện bảo hiểm, công ty chi trả Quyền lợi Rủi ro (giá trị lớn hơn giữa GTTK cơ bản và Số tiền bảo hiểm, cộng GTTK đóng thêm, lên đến 310% STBH với tai nạn công cộng + ung thư tuyến giáp chưa tiến triển). Nếu chủ động dừng hợp đồng trước hạn, bạn nhận Giá trị hoàn lại = Giá trị tài khoản trừ Phí chấm dứt trước hạn (bằng 0 từ Năm thứ 6).`,
+        note: `Từ Năm hợp đồng thứ 6 trở đi trên kế hoạch cơ bản minh họa, Phí chấm dứt trước hạn bằng 0 (Giá trị hoàn lại bằng Giá trị tài khoản).`
+      }
+    };
+
+    const PRODUCTS_DATA = {
+      mvv: {
+        type: `Bảo hiểm Liên kết chung`,
+        tag: `Sản phẩm chủ lực · Phiên bản FULP2502`,
+        name: `Techcom Life Max Vững Vàng`,
+        summary: `Giải pháp bảo vệ toàn diện kết hợp tích lũy an toàn từ Quỹ Liên kết chung, nổi bật với biên độ bảo vệ lên tới 310% Số tiền bảo hiểm và đặc quyền duy trì hiệu lực trong 30 năm đầu.`,
+        highlights: [
+          `Bảo vệ sinh mạng trọn đời đến 100 tuổi; mở rộng tuổi tham gia từ 30 ngày tuổi đến trước sinh nhật 71 tuổi.`,
+          `Tử vong do tai nạn trên phương tiện công cộng chi trả thêm 200% STBH (tổng 300% STBH); tai nạn khác thêm 100% STBH.`,
+          `Quyền lợi TTTBVV do Ung thư tuyến giáp chưa tiến triển: chi trả đến 10% STBH (tối đa 200 triệu đồng) và hợp đồng vẫn tiếp tục hiệu lực.`,
+          `Đảm bảo duy trì hiệu lực hợp đồng đặc biệt trong 30 năm đầu khi đóng đủ và đúng hạn 5 năm đầu tiên.`,
+          `Thưởng duy trì hợp đồng hấp dẫn vào Ngày kỷ niệm Năm hợp đồng lần thứ 10, 15 và 20.`
+        ],
+        specs: [
+          { k: `Nghiệp vụ`, v: `Bảo hiểm Liên kết đầu tư (Liên kết chung)` },
+          { k: `Tuổi tham gia`, v: `30 ngày tuổi – 70 tuổi` },
+          { k: `Thời hạn bảo vệ`, v: `Đến 100 tuổi` },
+          { k: `Thời gian gia hạn đóng phí`, v: `60 ngày` },
+          { k: `Giảm STBH`, v: `Cho phép từ Năm hợp đồng thứ 04 (Điều 7.3.2)` }
+        ]
+      },
+      mcd: {
+        type: `Bảo hiểm Liên kết chung`,
+        tag: `Tích lũy & Chủ động tài chính`,
+        name: `Techcom Life Max Chủ Động`,
+        summary: `Sản phẩm bảo hiểm Liên kết chung hướng đến sự linh hoạt trong hoạch định dòng tiền và tích lũy dài hạn, cho phép người tham gia chủ động điều chỉnh kế hoạch đóng phí và mục tiêu tài chính qua từng giai đoạn cuộc sống.`,
+        highlights: [
+          `Kết hợp hai trụ cột: bảo vệ rủi ro sinh mạng và tích lũy tài sản từ kết quả đầu tư của Quỹ Liên kết chung Techcom Life.`,
+          `Linh hoạt lựa chọn định kỳ đóng phí (Tháng, Quý, Nửa năm, Năm) và chủ động gia tăng quỹ tích lũy qua Phí bảo hiểm đóng thêm.`,
+          `Dễ dàng kết hợp với hệ sinh thái 5 Sản phẩm bán kèm (Infinite Care, Bệnh lý nghiêm trọng, Nằm viện & Phẫu thuật) để mở rộng lá chắn y tế.`,
+          `Minh bạch tài khoản hợp đồng và cập nhật lãi suất công bố định kỳ tại cổng thông tin khách hàng.`
+        ],
+        specs: [
+          { k: `Nghiệp vụ`, v: `Bảo hiểm Liên kết chung` },
+          { k: `Định hướng nổi bật`, v: `Chủ động cân bằng bảo vệ & tích lũy` },
+          { k: `Định kỳ đóng phí`, v: `Tháng / Quý / Nửa năm / Năm` },
+          { k: `Mở rộng bảo vệ`, v: `Đính kèm lên đến 5 nhóm sản phẩm bổ trợ` },
+          { k: `Quản lý quỹ`, v: `Quỹ Liên kết chung tách riêng bởi Techcom Life` }
+        ]
+      },
+      vt: {
+        type: `Bảo hiểm Tử kỳ 2026`,
+        tag: `Bảo vệ thuần túy · Phiên bản đóng phí định kỳ`,
+        name: `Techcom Life Vững Tâm`,
+        summary: `Sản phẩm bảo hiểm Tử kỳ đóng phí định kỳ, tập trung tối đa ngân sách vào quyền lợi bảo vệ sinh mạng trong thời hạn nhất định — lý tưởng cho người mới bắt đầu có thu nhập trung bình hoặc đang gánh trách nhiệm tài chính lớn.`,
+        highlights: [
+          `Tối ưu chi phí: không mang cấu phần đầu tư phức tạp nên phí đóng hàng năm nhẹ nhàng hơn dòng Liên kết chung cho cùng mức bảo vệ.`,
+          `Đảm bảo nguồn tài chính thay thế thu nhập cho người thụ hưởng nếu rủi ro tử vong xảy ra trong thời hạn bảo hiểm.`,
+          `Phù hợp người đang có khoản vay ngân hàng, gia đình trẻ có con nhỏ hoặc cần lớp bảo vệ bổ sung ngắn/trung hạn.`,
+          `Có thể kết hợp các sản phẩm bán kèm chăm sóc sức khỏe và bệnh lý nghiêm trọng để hoàn thiện gói bảo vệ.`
+        ],
+        specs: [
+          { k: `Nghiệp vụ`, v: `Bảo hiểm Tử kỳ (Đóng phí định kỳ)` },
+          { k: `Trọng tâm`, v: `Bảo vệ rủi ro sinh mạng với chi phí tối ưu` },
+          { k: `Giá trị tích lũy`, v: `Không có (tập trung 100% vào phí bảo vệ)` },
+          { k: `Đối tượng phù hợp`, v: `Người trụ cột, người vay vốn, gia đình trẻ` },
+          { k: `Phiên bản`, v: `2026 – Đóng phí định kỳ` }
+        ]
+      }
+    };
+
+    // Exact Table 2.2 baseline from Max_Vung_Vang_1_1.pdf (Anh A, Age 40, SA 5B, Premium 250M/yr, 5 yrs)
+    // Units: thousand VND converted to million VND in display
+    const ANH_A_MIN_GTTK_K = [
+      169924, 372822, 596881, 819105, 1045324, 1040119, 1033626, 1025700, 1016249, 1004992,
+      991818, 976370, 958396, 937506, 913386, 885658, 854040, 818199, 777774, 732202,
+      680814, 622723, 556919, 482216, 397368, 301131, 192168, 68998
+    ];
+
+    const RIDERS_DATA = [
+      {
+        id: `infinite_care`,
+        name: `Bảo hiểm Chi phí y tế thực tế 2026 – Infinite Care`,
+        tag: `Thẻ sức khỏe`,
+        short: `Thanh toán chi phí y tế thực tế khi điều trị nội/ngoại trú theo hạn mức chương trình.`
+      },
+      {
+        id: `ci_full`,
+        name: `Bảo hiểm Bệnh lý nghiêm trọng – Kế hoạch Toàn diện`,
+        tag: `Bệnh hiểm nghèo`,
+        short: `Chi trả quyền lợi tiền mặt nhiều giai đoạn trước danh mục bệnh lý nghiêm trọng, hỗ trợ chi phí điều trị chuyên sâu.`
+      },
+      {
+        id: `ci_std`,
+        name: `Bảo hiểm Bệnh lý nghiêm trọng – Kế hoạch Tiêu chuẩn`,
+        tag: `Bệnh hiểm nghèo`,
+        short: `Lá chắn bệnh hiểm nghèo thiết yếu với mức phí tiết kiệm hơn, phù hợp ngân sách khởi đầu.`
+      },
+      {
+        id: `ci_child`,
+        name: `Bảo hiểm Bệnh lý nghiêm trọng – Kế hoạch cho Trẻ em`,
+        tag: `Dành cho con`,
+        short: `Bảo vệ chuyên biệt cho trẻ em trước các bệnh lý nghiêm trọng, giúp cha mẹ an tâm tài chính điều trị cho con.`
+      },
+      {
+        id: `hospital`,
+        name: `Bảo hiểm Hỗ trợ chi phí Nằm viện và Phẫu thuật`,
+        tag: `Trợ cấp y tế`,
+        short: `Chi trả trợ cấp tiền mặt theo ngày nằm viện và khi phẫu thuật, giúp bù đắp thu nhập bị gián đoạn.`
+      }
+    ];
+
+    const CLAIM_STEPS = {
+      1: {
+        title: `Bước 1: Chuẩn bị hồ sơ & Chứng từ y tế đầy đủ`,
+        body: `Tùy sự kiện bảo hiểm (nằm viện, phẫu thuật, bệnh lý nghiêm trọng hay tử vong/TTTBVV), khách hàng thu thập đầy đủ bản gốc/bản sao hợp lệ giấy ra viện, bảng kê chi tiết viện phí, hóa đơn tài chính, kết quả xét nghiệm/chẩn đoán bệnh lý hoặc biên bản sự kiện tai nạn.`,
+        tip: `Mẹo cho người mới: Luôn giữ lại hồ sơ bệnh án và hóa đơn có dấu mộc bệnh viện ngay khi xuất viện để không mất thời gian bổ sung lại.`
+      },
+      2: {
+        title: `Bước 2: Gửi yêu cầu trực tuyến qua e-Claim hoặc Điểm tiếp nhận`,
+        body: `Khách hàng có thể nộp yêu cầu giải quyết quyền lợi trực tuyến qua nền tảng điện tử (e-Claim) của Techcom Life hoặc gửi hồ sơ tại Trung tâm dịch vụ khách hàng / qua tư vấn viên. Theo Điều 4 Quy tắc hợp đồng, Techcom Life hỗ trợ cung cấp dịch vụ trên môi trường mạng thuận tiện.`,
+        tip: `Kênh hỗ trợ tra cứu biểu mẫu & nộp hồ sơ: www.techcomlife.com hoặc gọi Hotline 1800 1266.`
+      },
+      3: {
+        title: `Bước 3: Thẩm định hồ sơ minh bạch theo Quy tắc hợp đồng`,
+        body: `Bộ phận thẩm định quyền lợi bảo hiểm đối chiếu hồ sơ y tế với định nghĩa sự kiện bảo hiểm, thời gian chờ và các điều khoản loại trừ đã thỏa thuận. Theo Điều 18.3.2, trường hợp từ chối chi trả, Techcom Life có trách nhiệm gửi thông báo bằng văn bản nêu rõ lý do từ chối.`,
+        tip: `Khai báo trung thực ngay từ đầu khi lập hồ sơ yêu cầu bảo hiểm là yếu tố quan trọng nhất giúp khâu thẩm định diễn ra nhanh chóng.`
+      },
+      4: {
+        title: `Bước 4: Chi trả quyền lợi & Cơ chế trả lãi chậm bồi thường`,
+        body: `Quyền lợi được chi trả qua chuyển khoản ngân hàng hoặc tiền mặt theo thỏa thuận. Đặc biệt theo Điều 18.3.3 Quy tắc Max Vững Vàng, nếu công ty có lỗi dẫn đến chậm chi trả, Techcom Life phải thanh toán thêm lãi tính trên số tiền chậm trả bằng lãi suất tiền gửi tiết kiệm thường kỳ hạn 12 tháng của Techcombank tại thời điểm thanh toán.`,
+        tip: `Đây là điều khoản bảo vệ quyền lợi người tham gia rất rõ ràng được ghi nhận trực tiếp trong Quy tắc hợp đồng.`
+      }
+    };
+
+    const QUIZ_QUESTIONS = [
+      {
+        q: `1. Tổng phí bảo hiểm nhân thọ hàng năm được chuyên gia khuyến nghị tối đa ở mức nào so với thu nhập?`,
+        opts: [`10% – 15% thu nhập`, `40% – 50% thu nhập`, `Càng cao càng tốt bất kể thu nhập`],
+        ans: 0,
+        explain: `Mức 10% – 15% thu nhập giúp duy trì hợp đồng bền vững suốt 10–20 năm mà không tạo gánh nặng tài chính.`
+      },
+      {
+        q: `2. Trên Techcom Life Max Vững Vàng, nếu đóng đủ và đúng hạn phí cơ bản 5 năm đầu, hợp đồng được đảm bảo duy trì hiệu lực đặc biệt trong bao lâu?`,
+        opts: [`10 năm hợp đồng đầu tiên`, `20 năm hợp đồng đầu tiên`, `30 năm hợp đồng đầu tiên`],
+        ans: 2,
+        explain: `Hợp đồng giữ hiệu lực suốt 30 năm đầu ngay cả khi Giá trị tài khoản không đủ trừ Khoản khấu trừ hàng tháng.`
+      },
+      {
+        q: `3. Theo Điều 18.3.3, nếu Techcom Life chậm chi trả quyền lợi do lỗi của công ty thì tính lãi chậm trả theo mức nào?`,
+        opts: [`Không tính lãi`, `Lãi suất tiết kiệm thường kỳ hạn 12 tháng của Techcombank`, `1% cố định`],
+        ans: 1,
+        explain: `Công ty thanh toán thêm lãi trên số tiền chậm trả bằng lãi suất tiền gửi tiết kiệm thường kỳ hạn 12 tháng của Techcombank tại thời điểm thanh toán.`
+      },
+      {
+        q: `4. Thời gian gia hạn đóng phí quy định cho sản phẩm Techcom Life Max Vững Vàng là bao nhiêu ngày?`,
+        opts: [`15 ngày`, `30 ngày`, `60 ngày`],
+        ans: 2,
+        explain: `Khách hàng có 60 ngày gia hạn kể từ ngày đến hạn đóng phí hoặc ngày Giá trị tài khoản không đủ thanh toán các khoản phí.`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      { id: `chk1`, text: `Đã tính mức phí dự kiến nằm trong ngưỡng an toàn 10% – 15% thu nhập hàng tháng.` },
+      { id: `chk2`, text: `Đã hiểu rõ sự khác biệt giữa Giá trị tài khoản, Giá trị hoàn lại (có phí rút sớm 5 năm đầu) và Số tiền bảo hiểm.` },
+      { id: `chk3`, text: `Đã đọc kỹ các điều khoản loại trừ (24 tháng tự tử, bệnh có sẵn, vi phạm giao thông, nồng độ cồn).` },
+      { id: `chk4`, text: `Đã kê khai trung thực tiền sử sức khỏe và kiểm tra kỹ Sản phẩm bán kèm (Riders) phù hợp.` },
+      { id: `chk5`, text: `Đã lưu thông tin hỗ trợ chính thức: Hotline 1800 1266 và email dvkh@techcomlife.com.` }
+    ];
+
+    let cashflowChart = null;
+    let lastSimRows = [];
+
+    // =========================================================================
+    // 2. PERSISTENCE & LIFECYCLE
+    // =========================================================================
+    async function saveAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Silent fallback in preview
+      }
+    }
+
+    async function loadAppState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (Array.isArray(saved.completedChapters)) appState.completedChapters = saved.completedChapters;
+            if (Array.isArray(saved.checklistDone)) appState.checklistDone = saved.checklistDone;
+            if (saved.quizAnswers && typeof saved.quizAnswers === 'object') appState.quizAnswers = saved.quizAnswers;
+            if (typeof saved.simRate === 'number') appState.simRate = saved.simRate;
+            if (Array.isArray(saved.selectedRiders)) appState.selectedRiders = saved.selectedRiders;
+            if (typeof saved.selectedProduct === 'string') appState.selectedProduct = saved.selectedProduct;
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+    }
+
+    // =========================================================================
+    // 3. CHAPTER COMPLETION & PROGRESS
+    // =========================================================================
+    function toggleChapterDone(chId) {
+      const idx = appState.completedChapters.indexOf(chId);
+      if (idx === -1) {
+        appState.completedChapters.push(chId);
+      } else {
+        appState.completedChapters.splice(idx, 1);
+      }
+      renderProgress();
+      saveAppState();
+    }
+
+    function renderProgress() {
+      const total = 6;
+      const count = appState.completedChapters.length;
+      const pct = Math.round((count / total) * 100);
+      const textEl = document.getElementById('progress-text');
+      const fillEl = document.getElementById('progress-fill');
+      if (textEl) textEl.textContent = `Đã hoàn thành ${count}/${total} chương`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+
+      ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'].forEach(function (ch) {
+        const navEl = document.getElementById(`nav-${ch}`);
+        const btnEl = document.getElementById(`done-btn-${ch}`);
+        const isDone = appState.completedChapters.includes(ch);
+        if (navEl) navEl.classList.toggle('is-done', isDone);
+        if (btnEl) {
+          btnEl.classList.toggle('btn-primary', isDone);
+          btnEl.classList.toggle('btn-secondary', !isDone);
+          const num = ch.replace('c', '');
+          btnEl.textContent = isDone ? `Đã hoàn thành Chương ${num}` : `Đánh dấu đã hiểu Chương ${num}`;
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. CHAPTER 1 HANDLERS (Law Tabs, 10 Types, Budget Calculator)
+    // =========================================================================
+    function switchLawTab(tabKey) {
+      appState.lawTab = tabKey;
+      const tabMap = { lines: 'law-tab-3', contracts: 'law-tab-5', myths: 'law-tab-myth' };
+      Object.keys(tabMap).forEach(function (k) {
+        const btn = document.getElementById(tabMap[k]);
+        if (btn) btn.classList.toggle('is-active', k === tabKey);
+      });
+      const panel = document.getElementById('law-panel');
+      if (!panel) return;
+      const items = LAW_TABS[tabKey] || [];
+      panel.innerHTML = items.map(function (item) {
+        return `
+          <div class="status-card" data-status="${item.status}">
+            <div class="btn-row" style="justify-content:space-between;">
+              <strong style="font-family:var(--font-headline);">${item.title}</strong>
+              <span class="chip" data-status="${item.status}">${item.badge}</span>
+            </div>
+            <p class="muted-copy" style="font-size:0.92rem;">${item.desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterTypes(cat) {
+      appState.typeFilter = cat;
+      const btnMap = { all: 'filter-all', protect: 'filter-protect', save: 'filter-save', invest: 'filter-invest' };
+      Object.keys(btnMap).forEach(function (k) {
+        const b = document.getElementById(btnMap[k]);
+        if (b) b.classList.toggle('is-active', k === cat);
+      });
+      renderTypesGrid();
+    }
+
+    function selectTypeCard(id) {
+      appState.selectedTypeId = id;
+      renderTypesGrid();
+      renderTypeDetail();
+    }
+
+    function renderTypesGrid() {
+      const grid = document.getElementById('types-grid');
+      if (!grid) return;
+      const filtered = TEN_TYPES.filter(function (t) {
+        return appState.typeFilter === 'all' || t.cat === appState.typeFilter;
+      });
+      if (!filtered.some(function (t) { return t.id === appState.selectedTypeId; }) && filtered.length > 0) {
+        appState.selectedTypeId = filtered[0].id;
+        renderTypeDetail();
+      }
+      grid.innerHTML = filtered.map(function (t) {
+        const active = t.id === appState.selectedTypeId ? 'is-active' : '';
+        return `
+          <button type="button" class="type-card-btn ${active}" onclick="selectTypeCard(${t.id})">
+            <span class="type-card-num">LOẠI #${String(t.id).padStart(2, '0')}</span>
+            <span class="type-card-name">${t.name.replace(/^\d+\.\s*/, '')}</span>
+            <span class="type-card-cat">${t.catLabel}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderTypeDetail() {
+      const item = TEN_TYPES.find(function (t) { return t.id === appState.selectedTypeId; }) || TEN_TYPES[0];
+      const catEl = document.getElementById('type-detail-cat');
+      const numEl = document.getElementById('type-detail-num');
+      const titleEl = document.getElementById('type-detail-title');
+      const descEl = document.getElementById('type-detail-desc');
+      const fitEl = document.getElementById('type-detail-fit');
+      const exEl = document.getElementById('type-detail-example');
+      if (catEl) catEl.textContent = item.catLabel;
+      if (numEl) numEl.textContent = `Loại #${String(item.id).padStart(2, '0')}`;
+      if (titleEl) titleEl.textContent = item.name;
+      if (descEl) descEl.textContent = item.desc;
+      if (fitEl) fitEl.textContent = item.fit;
+      if (exEl) exEl.innerHTML = `<strong>Minh họa thực tế:</strong> <span>${item.example}</span>`;
+    }
+
+    // Dedicated dual-input handlers for Income
+    function syncIncomeFromSlider(val) {
+      const numEl = document.getElementById('income-number');
+      if (numEl) numEl.value = val;
+      updateBudgetCalc();
+    }
+    function syncIncomeFromNumber(val) {
+      const sliderEl = document.getElementById('income-slider');
+      const clamped = Math.max(8, Math.min(200, Number(val) || 8));
+      if (sliderEl) sliderEl.value = clamped;
+      updateBudgetCalc();
+    }
+    function updateBudgetView() {
+      updateBudgetCalc();
+    }
+
+    function updateBudgetCalc() {
+      const incEl = document.getElementById('income-number');
+      const ratioEl = document.getElementById('budget-ratio-slider');
+      if (!incEl || !ratioEl) return;
+      const monthlyIncome = Math.max(1, Number(incEl.value) || 30);
+      const ratio = Number(ratioEl.value) || 12;
+
+      const annualIncome = monthlyIncome * 12;
+      const annualBudget = annualIncome * (ratio / 100);
+      const monthlyBudget = annualBudget / 12;
+      const safeMin = annualIncome * 0.10;
+      const safeMax = annualIncome * 0.15;
+
+      const annualEl = document.getElementById('budget-annual');
+      const monthlyEl = document.getElementById('budget-monthly');
+      const rangeEl = document.getElementById('budget-range-text');
+      const chipEl = document.getElementById('budget-status-chip');
+      const cardEl = document.getElementById('budget-card');
+      const adviceEl = document.getElementById('budget-advice');
+      const markerEl = document.getElementById('budget-marker');
+
+      if (annualEl) annualEl.textContent = `${annualBudget.toFixed(1).replace('.', ',')} triệu`;
+      if (monthlyEl) monthlyEl.textContent = `Tương đương ${monthlyBudget.toFixed(2).replace('.', ',')} triệu/tháng (${ratio}% thu nhập)`;
+      if (rangeEl) rangeEl.textContent = `${Math.round(safeMin)} – ${Math.round(safeMax)} triệu`;
+      if (markerEl) markerEl.style.left = `calc(${Math.min(98, Math.max(2, (ratio / 30) * 100))}% - 3px)`;
+
+      if (ratio < 10) {
+        if (chipEl) { chipEl.textContent = `Tiết kiệm · Dư địa tăng bảo vệ`; chipEl.setAttribute('data-status', 'info'); }
+        if (cardEl) cardEl.setAttribute('data-status', 'info');
+        if (adviceEl) adviceEl.textContent = `Mức ${ratio}% rất nhẹ nhàng cho ngân sách. Bạn có thể bắt đầu bằng gói Tử kỳ hoặc tăng lên 10%–12% để bổ sung thẻ chăm sóc sức khỏe.`;
+      } else if (ratio <= 15) {
+        if (chipEl) { chipEl.textContent = `Trong vùng an toàn (10%–15%)`; chipEl.setAttribute('data-status', ''); }
+        if (cardEl) cardEl.setAttribute('data-status', 'ok');
+        if (adviceEl) adviceEl.textContent = `Mức ${ratio}% nằm đúng vùng cân bằng chuẩn: vừa đủ thiết kế Số tiền bảo hiểm bảo vệ thu nhập 5–10 năm cho gia đình, vừa không ảnh hưởng chi tiêu thiết yếu.`;
+      } else {
+        if (chipEl) { chipEl.textContent = `Vượt ngưỡng 15% · Cần cân nhắc`; chipEl.setAttribute('data-status', 'alert'); }
+        if (cardEl) cardEl.setAttribute('data-status', 'alert');
+        if (adviceEl) adviceEl.textContent = `Mức ${ratio}% vượt ngưỡng khuyến nghị 15%. Nếu dòng tiền gia đình biến động, hợp đồng dễ gặp áp lực đóng phí trong những năm đầu.`;
+      }
+    }
+
+    // =========================================================================
+    // 5. CHAPTER 2 HANDLERS (SVG Schematic)
+    // =========================================================================
+    function selectFlowNode(nodeKey) {
+      appState.selectedFlowNode = nodeKey;
+      const mapIds = ['premium', 'initial', 'initial-sub', 'account', 'deduct', 'payout'];
+      mapIds.forEach(function (id) {
+        const el = document.getElementById(`node-${id}`);
+        if (!el) return;
+        const active = id === nodeKey || (nodeKey === 'initial' && id === 'initial-sub');
+        el.classList.toggle('is-active', active);
+      });
+      const data = FLOW_NODES[nodeKey] || FLOW_NODES.premium;
+      const badgeEl = document.getElementById('flow-detail-badge');
+      const titleEl = document.getElementById('flow-detail-title');
+      const bodyEl = document.getElementById('flow-detail-body');
+      const noteEl = document.getElementById('flow-detail-note');
+      if (badgeEl) badgeEl.textContent = data.badge;
+      if (titleEl) titleEl.textContent = data.title;
+      if (bodyEl) bodyEl.textContent = data.body;
+      if (noteEl) noteEl.textContent = data.note;
+    }
+
+    // =========================================================================
+    // 6. CHAPTER 3 HANDLERS (Product Directory)
+    // =========================================================================
+    function selectProduct(prodKey) {
+      appState.selectedProduct = prodKey;
+      ['mvv', 'mcd', 'vt'].forEach(function (k) {
+        const btn = document.getElementById(`prod-tab-${k}`);
+        if (btn) btn.classList.toggle('is-active', k === prodKey);
+      });
+      const data = PRODUCTS_DATA[prodKey] || PRODUCTS_DATA.mvv;
+      const typeEl = document.getElementById('prod-type-chip');
+      const tagEl = document.getElementById('prod-tag-chip');
+      const nameEl = document.getElementById('prod-name');
+      const sumEl = document.getElementById('prod-summary');
+      const listEl = document.getElementById('prod-highlights');
+      const specsEl = document.getElementById('prod-specs');
+
+      if (typeEl) typeEl.textContent = data.type;
+      if (tagEl) tagEl.textContent = data.tag;
+      if (nameEl) nameEl.textContent = data.name;
+      if (sumEl) sumEl.textContent = data.summary;
+      if (listEl) {
+        listEl.innerHTML = data.highlights.map(function (h) {
+          return `<li>${h}</li>`;
+        }).join('');
+      }
+      if (specsEl) {
+        specsEl.innerHTML = data.specs.map(function (s) {
+          return `
+            <div style="display:flex;justify-content:space-between;gap:var(--space-sm);padding-bottom:var(--space-xs);border-bottom:1px solid var(--outline-variant);font-size:0.9rem;">
+              <span style="color:var(--on-surface-variant);">${s.k}</span>
+              <strong style="text-align:right;color:var(--on-surface);">${s.v}</strong>
+            </div>
+          `;
+        }).join('');
+      }
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 7. CHAPTER 4: MAX VUNG VANG REAL CASHFLOW SIMULATOR (5%, 6%, 7%, 8%)
+    // =========================================================================
+    function setSimRate(rate) {
+      appState.simRate = rate;
+      [5, 6, 7, 8].forEach(function (r) {
+        const btn = document.getElementById(`rate-btn-${r}`);
+        if (btn) btn.classList.toggle('is-active', r === rate);
+      });
+      runCashflowSim();
+      saveAppState();
+    }
+
+    function applySimPreset(presetKey) {
+      const premNum = document.getElementById('sim-premium');
+      const premSld = document.getElementById('sim-premium-slider');
+      const payEl = document.getElementById('sim-pay-years');
+      const multEl = document.getElementById('sim-sa-mult');
+      const topNum = document.getElementById('sim-topup');
+      const topSld = document.getElementById('sim-topup-slider');
+      if (!premNum || !premSld || !payEl || !multEl || !topNum || !topSld) return;
+
+      if (presetKey === 'anhA') {
+        premNum.value = 250; premSld.value = 250; payEl.value = '5'; multEl.value = '20'; topNum.value = 0; topSld.value = 0;
+      } else if (presetKey === 'young') {
+        premNum.value = 80; premSld.value = 80; payEl.value = '10'; multEl.value = '20'; topNum.value = 0; topSld.value = 0;
+      } else if (presetKey === 'mid') {
+        premNum.value = 150; premSld.value = 150; payEl.value = '15'; multEl.value = '20'; topNum.value = 20; topSld.value = 20;
+      }
+      runCashflowSim();
+    }
+
+    function syncPremiumFromSlider(val) {
+      const numEl = document.getElementById('sim-premium');
+      if (numEl) numEl.value = val;
+      runCashflowSim();
+    }
+    function syncPremiumFromNumber(val) {
+      const sldEl = document.getElementById('sim-premium-slider');
+      const clamped = Math.max(20, Math.min(500, Number(val) || 20));
+      if (sldEl) sldEl.value = clamped;
+      runCashflowSim();
+    }
+    function syncTopupFromSlider(val) {
+      const numEl = document.getElementById('sim-topup');
+      if (numEl) numEl.value = val;
+      runCashflowSim();
+    }
+    function syncTopupFromNumber(val) {
+      const sldEl = document.getElementById('sim-topup-slider');
+      const clamped = Math.max(0, Math.min(300, Number(val) || 0));
+      if (sldEl) sldEl.value = clamped;
+      runCashflowSim();
+    }
+
+    function getInitialFeeRate(year) {
+      if (year === 1) return 0.30;
+      if (year === 2) return 0.18;
+      if (year <= 5) return 0.12;
+      return 0.02;
+    }
+
+    function getSurrenderPenalty(year, basicPrem) {
+      if (year === 1) return basicPrem * 1.00;
+      if (year === 2) return basicPrem * 1.00;
+      if (year === 3) return basicPrem * 0.50;
+      if (year === 4) return basicPrem * 0.30;
+      if (year === 5) return basicPrem * 0.20;
+      return 0;
+    }
+
+    // Calibrated COI per 1M NAR based on Table 2.2 depletion profile (Age 40 -> 79)
+    function getAnnualDeduction(age, saMillion, gttkPrev) {
+      const nar = Math.max(0, saMillion - gttkPrev);
+      // Smooth age-dependent mortality/COI rate (per thousand NAR) matching Table 2.2 curvature
+      const coiPerThousand = 1.65 * Math.exp(0.095 * Math.max(0, age - 40));
+      const adminFeeMillion = 0.6; // ~50k/month admin charge
+      return (nar * (coiPerThousand / 1000)) + adminFeeMillion;
+    }
+
+    function computeCashflowSeries(ratePct, basicPrem, payYears, saMult, topupPrem, startAge, stepdownY21) {
+      const isAnhADefault = (basicPrem === 250 && payYears === 5 && saMult === 20 && topupPrem === 0 && startAge === 40);
+      const saMillion = basicPrem * saMult;
+      const rows = [];
+      let gttkSim = 0;
+      let gttkMin = 0;
+      let cumPaid = 0;
+
+      for (let yr = 1; yr <= 40; yr++) {
+        const age = startAge + yr - 1;
+        const paidBasic = yr <= payYears ? basicPrem : 0;
+        const paidTopup = yr <= payYears ? topupPrem : 0;
+        const paidYear = paidBasic + paidTopup;
+        cumPaid += paidYear;
+
+        const initFeeBasic = paidBasic * getInitialFeeRate(yr);
+        const initFeeTopup = paidTopup * 0.02;
+        const investedYear = (paidBasic - initFeeBasic) + (paidTopup - initFeeTopup);
+
+        // Guaranteed Minimum rate curve (~1.5% Y1-20, 1.0% Y21+)
+        const minRate = yr <= 20 ? 0.015 : 0.010;
+        const simRateYr = (stepdownY21 && yr >= 21) ? minRate : (ratePct / 100);
+
+        // Simulation account progression
+        const baseSim = gttkSim + investedYear;
+        const deductSim = getAnnualDeduction(age, saMillion, baseSim);
+        gttkSim = Math.max(0, (baseSim * (1 + simRateYr)) - deductSim);
+
+        // Guaranteed Minimum progression (exact Table 2.2 for Anh A Years 1-28)
+        let gttkMinOut = 0;
+        if (isAnhADefault) {
+          if (yr <= ANH_A_MIN_GTTK_K.length) {
+            gttkMinOut = ANH_A_MIN_GTTK_K[yr - 1] / 1000;
+            gttkMin = gttkMinOut;
+          } else {
+            gttkMinOut = 0;
+          }
+        } else {
+          const baseMin = gttkMin + investedYear;
+          const deductMin = getAnnualDeduction(age, saMillion, baseMin);
+          gttkMin = Math.max(0, (baseMin * (1 + minRate)) - deductMin);
+          gttkMinOut = gttkMin;
+        }
+
+        const penalty = getSurrenderPenalty(yr, basicPrem);
+        const surrenderSim = Math.max(0, gttkSim - penalty);
+
+        rows.push({
+          year: yr,
+          age: age,
+          paidYear: paidYear,
+          cumPaid: cumPaid,
+          investedYear: investedYear,
+          gttkSim: gttkSim,
+          surrenderSim: surrenderSim,
+          gttkMin: gttkMinOut,
+          saMillion: saMillion
+        });
+      }
+      return rows;
+    }
+
+    function formatMil(val) {
+      return `${Math.round(val).toLocaleString('vi-VN')} triệu`;
+    }
+
+    function runCashflowSim() {
+      const premEl = document.getElementById('sim-premium');
+      const payEl = document.getElementById('sim-pay-years');
+      const multEl = document.getElementById('sim-sa-mult');
+      const topEl = document.getElementById('sim-topup');
+      const stepEl = document.getElementById('sim-stepdown');
+      const presetEl = document.getElementById('sim-preset');
+
+      if (!premEl || !payEl || !multEl || !topEl || !stepEl) return;
+
+      const basicPrem = Math.max(20, Number(premEl.value) || 250);
+      const payYears = Number(payEl.value) || 5;
+      const saMult = Number(multEl.value) || 20;
+      const topupPrem = Math.max(0, Number(topEl.value) || 0);
+      const stepdownY21 = Boolean(stepEl.checked);
+      const presetVal = presetEl ? presetEl.value : 'anhA';
+      const startAge = presetVal === 'young' ? 30 : (presetVal === 'mid' ? 35 : 40);
+
+      const rows = computeCashflowSeries(appState.simRate, basicPrem, payYears, saMult, topupPrem, startAge, stepdownY21);
+      lastSimRows = rows;
+
+      const row20 = rows[19];
+      const row30 = rows[29];
+      const totalPaid = rows[39].cumPaid;
+      const saMillion = rows[0].saMillion;
+
+      const breakevenRow = rows.find(function (r) { return r.gttkSim >= r.cumPaid && r.year >= 3; });
+      const lapseRow = rows.find(function (r) { return r.year > payYears && r.gttkSim <= 0; });
+
+      const outPaid = document.getElementById('sim-out-paid');
+      const outSa = document.getElementById('sim-out-sa');
+      const outY20 = document.getElementById('sim-out-y20');
+      const outY30 = document.getElementById('sim-out-y30');
+      const outBreak = document.getElementById('sim-out-break');
+      const outBreakSub = document.getElementById('sim-out-break-sub');
+      const outBreakCard = document.getElementById('sim-out-break-card');
+      const titleEl = document.getElementById('sim-chart-title');
+      const colHead = document.getElementById('col-rate-header');
+
+      if (outPaid) outPaid.textContent = formatMil(totalPaid);
+      if (outSa) outSa.textContent = `STBH: ${formatMil(saMillion)} (Tai nạn công cộng: ${formatMil(saMillion * 3)})`;
+      if (outY20 && row20) outY20.textContent = formatMil(row20.gttkSim);
+      if (outY30 && row30) outY30.textContent = formatMil(row30.gttkSim);
+
+      if (outBreak && outBreakSub && outBreakCard) {
+        if (breakevenRow && !lapseRow) {
+          outBreak.textContent = `Năm thứ ${breakevenRow.year}`;
+          outBreakSub.textContent = `Duy trì trọn 40 năm mô phỏng`;
+          outBreakCard.setAttribute('data-status', 'ok');
+        } else if (breakevenRow && lapseRow) {
+          outBreak.textContent = `Hòa vốn N${breakevenRow.year}`;
+          outBreakSub.textContent = `Cần lưu ý: GTTK về 0 ở Năm ${lapseRow.year}`;
+          outBreakCard.setAttribute('data-status', 'warn');
+        } else {
+          outBreak.textContent = lapseRow ? `Hết TK Năm ${lapseRow.year}` : `Chưa vượt vốn`;
+          outBreakSub.textContent = `Được bảo vệ tối thiểu 30 năm nếu đóng đủ 5 năm đầu`;
+          outBreakCard.setAttribute('data-status', 'warn');
+        }
+      }
+
+      if (titleEl) {
+        titleEl.textContent = stepdownY21
+          ? `Dòng tiền lãi ${appState.simRate}% (20 năm đầu) & Lãi tối thiểu (từ Năm 21)`
+          : `Dòng tiền tích lũy ở mức lãi suất ${appState.simRate}%/năm so với Giá trị đảm bảo`;
+      }
+      if (colHead) colHead.textContent = `GTTK (Lãi ${appState.simRate}%)`;
+
+      renderCashflowTable(rows);
+      renderCashflowChart(rows);
+    }
+
+    function renderCashflowTable(rows) {
+      const tbody = document.getElementById('cashflow-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = rows.map(function (r) {
+        let milestone = '';
+        if (r.year === 5) milestone = 'Hoàn tất Đảm bảo 30 năm';
+        else if (r.year === 10 || r.year === 15 || r.year === 20) milestone = `Thưởng duy trì Năm ${r.year}`;
+        else if (r.year === 30) milestone = 'Mốc 30 năm Đảm bảo';
+        const rowClass = milestone ? 'is-milestone' : '';
+        return `
+          <tr class="${rowClass}">
+            <td class="mono-num">Năm ${r.year} (${r.age}t)</td>
+            <td class="num-cell">${r.paidYear > 0 ? r.paidYear.toLocaleString('vi-VN') : '—'}</td>
+            <td class="num-cell">${r.cumPaid.toLocaleString('vi-VN')}</td>
+            <td class="num-cell">${r.investedYear > 0 ? r.investedYear.toFixed(1).replace('.', ',') : '—'}</td>
+            <td class="num-cell" style="color:var(--on-primary-container);font-weight:700;">${r.gttkSim.toFixed(1).replace('.', ',')}</td>
+            <td class="num-cell">${r.surrenderSim.toFixed(1).replace('.', ',')}</td>
+            <td class="num-cell" style="color:var(--on-surface-variant);">${r.gttkMin > 0 ? r.gttkMin.toFixed(1).replace('.', ',') : '0 (*)'}</td>
+            <td>${milestone ? `<span class="chip" data-status="info">${milestone}</span>` : ''}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderCashflowChart(rows) {
+      const canvas = document.getElementById('cashflow-chart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const c1 = styles.getPropertyValue('--data-1').trim();
+      const c2 = styles.getPropertyValue('--data-2').trim();
+      const c3 = styles.getPropertyValue('--data-3').trim();
+      const cCtx = styles.getPropertyValue('--data-context').trim();
+      const gridColor = styles.getPropertyValue('--outline-variant').trim();
+      const txtColor = styles.getPropertyValue('--on-surface-variant').trim();
+      const bandColor = styles.getPropertyValue('--range-band-bg').trim();
+
+      const labels = rows.map(function (r) { return `N${r.year}`; });
+      const dataSim = rows.map(function (r) { return Math.round(r.gttkSim); });
+      const dataSurrender = rows.map(function (r) { return Math.round(r.surrenderSim); });
+      const dataPaid = rows.map(function (r) { return Math.round(r.cumPaid); });
+      const dataMin = rows.map(function (r) { return Math.round(r.gttkMin); });
+
+      // Vitals Treatment 5: Shaded 30-Year Special Guarantee Band
+      const guaranteeBandPlugin = {
+        id: 'guaranteeBand',
+        beforeDatasetsDraw: function (chart) {
+          const ctx = chart.ctx;
+          const xAxis = chart.scales.x;
+          const yAxis = chart.scales.y;
+          if (!xAxis || !yAxis) return;
+          const xStart = xAxis.getPixelForValue(0);
+          const xEnd = xAxis.getPixelForValue(29); // Year 30 index
+          ctx.save();
+          ctx.fillStyle = bandColor;
+          ctx.fillRect(xStart, yAxis.top, xEnd - xStart, yAxis.bottom - yAxis.top);
+          ctx.fillStyle = txtColor;
+          ctx.font = '600 11px sans-serif';
+          ctx.fillText('Vùng Đảm bảo duy trì hiệu lực đặc biệt (Năm 1–30)', xStart + 8, yAxis.top + 16);
+          ctx.restore();
+        }
+      };
+
+      if (cashflowChart) {
+        cashflowChart.destroy();
+      }
+
+      cashflowChart = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [
+            {
+              label: `GTTK Minh họa (${appState.simRate}%)`,
+              data: dataSim,
+              borderColor: c1,
+              backgroundColor: c1,
+              borderWidth: 2.5,
+              pointRadius: 0,
+              pointHoverRadius: 5,
+              tension: 0.25
+            },
+            {
+              label: `Giá trị hoàn lại (${appState.simRate}%)`,
+              data: dataSurrender,
+              borderColor: c2,
+              backgroundColor: c2,
+              borderWidth: 2,
+              pointRadius: 0,
+              pointHoverRadius: 4,
+              tension: 0.25
+            },
+            {
+              label: `Tổng phí đã đóng`,
+              data: dataPaid,
+              borderColor: c3,
+              backgroundColor: c3,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              pointRadius: 0,
+              tension: 0.1
+            },
+            {
+              label: `GTTK Đảm bảo (Lãi tối thiểu)`,
+              data: dataMin,
+              borderColor: cCtx,
+              backgroundColor: cCtx,
+              borderWidth: 2,
+              pointRadius: 0,
+              tension: 0.2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: txtColor, boxWidth: 14, usePointStyle: true }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}: ${Number(ctx.parsed.y).toLocaleString('vi-VN')} triệu đ`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: txtColor, maxTicksLimit: 10 }
+            },
+            y: {
+              grid: { color: gridColor },
+              ticks: {
+                color: txtColor,
+                callback: function (val) { return `${val.toLocaleString('vi-VN')} tr`; }
+              }
+            }
+          }
+        },
+        plugins: [guaranteeBandPlugin]
+      });
+    }
+
+    function exportCashflowCsv() {
+      if (!lastSimRows.length) return;
+      const header = `Nam_HD,Tuoi,Phi_Dong_Nam_Trieu,Tong_Phi_Luy_Ke_Trieu,Phi_Dau_Tu_Trieu,GTTK_Minh_Hoa_Trieu,Gia_Tri_Hoan_Lai_Trieu,GTTK_Dam_Bao_Min_Trieu\n`;
+      const body = lastSimRows.map(function (r) {
+        return `${r.year},${r.age},${r.paidYear},${r.cumPaid},${r.investedYear.toFixed(1)},${r.gttkSim.toFixed(1)},${r.surrenderSim.toFixed(1)},${r.gttkMin.toFixed(1)}`;
+      }).join('\n');
+      const csv = header + body;
+      const msgEl = document.getElementById('csv-feedback');
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+          window.notebookAppApi.triggerFileDownload({
+            content: csv,
+            contentType: 'text/csv',
+            encoding: 'UTF-8',
+            filename: `techcomlife-max-vung-vang-${appState.simRate}pct.csv`
+          });
+          if (msgEl) msgEl.textContent = `Đã xuất bảng dòng tiền ở mức lãi suất ${appState.simRate}% ra tệp CSV.`;
+        }
+      } catch (e) {
+        if (msgEl) msgEl.textContent = `Không thể xuất tệp CSV trong môi trường hiện tại.`;
+      }
+    }
+
+    // =========================================================================
+    // 8. CHAPTER 5: RIDERS BUILDER
+    // =========================================================================
+    function toggleRider(riderId) {
+      const idx = appState.selectedRiders.indexOf(riderId);
+      if (idx === -1) appState.selectedRiders.push(riderId);
+      else appState.selectedRiders.splice(idx, 1);
+      renderRiders();
+      renderScenarioOutcome();
+      saveAppState();
+    }
+
+    function selectScenario(scenKey) {
+      appState.selectedScenario = scenKey;
+      ['hosp', 'surg', 'ci', 'death'].forEach(function (k) {
+        const b = document.getElementById(`scen-${k}`);
+        if (b) b.classList.toggle('is-active', k === scenKey);
+      });
+      renderScenarioOutcome();
+    }
+
+    function renderRiders() {
+      const grid = document.getElementById('riders-grid');
+      const chip = document.getElementById('rider-count-chip');
+      if (chip) chip.textContent = `Đã chọn ${appState.selectedRiders.length}/5 gói`;
+      if (!grid) return;
+
+      grid.innerHTML = RIDERS_DATA.map(function (r) {
+        const selected = appState.selectedRiders.includes(r.id);
+        return `
+          <div class="rider-card ${selected ? 'is-selected' : ''}" role="checkbox" aria-checked="${selected}" tabindex="0" onclick="toggleRider('${r.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleRider('${r.id}');}">
+            <div class="rider-card-head">
+              <div>
+                <span class="chip" data-status="${selected ? '' : 'info'}" style="margin-bottom:var(--space-xs);">${r.tag}</span>
+                <div style="font-family:var(--font-headline);font-weight:700;font-size:0.95rem;">${r.name}</div>
+              </div>
+              <span class="rider-check" aria-hidden="true">${selected ? '✓' : ''}</span>
+            </div>
+            <p class="muted-copy" style="font-size:0.86rem;">${r.short}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderScenarioOutcome() {
+      const s = appState.selectedScenario;
+      const sel = appState.selectedRiders;
+      const card = document.getElementById('scenario-result-card');
+      const badge = document.getElementById('scenario-badge');
+      const title = document.getElementById('scenario-title');
+      const desc = document.getElementById('scenario-desc');
+      const list = document.getElementById('scenario-coverage-list');
+      if (!card || !badge || !title || !desc || !list) return;
+
+      const hasInf = sel.includes('infinite_care');
+      const hasHosp = sel.includes('hospital');
+      const hasCI = sel.includes('ci_full') || sel.includes('ci_std') || sel.includes('ci_child');
+
+      let status = 'ok';
+      let badgeTxt = 'Được bảo vệ toàn diện';
+      let titleTxt = '';
+      let descTxt = '';
+      let items = [];
+
+      if (s === 'hosp') {
+        titleTxt = `Tình huống: Nằm viện điều trị nội trú 7 ngày`;
+        if (hasInf || hasHosp) {
+          descTxt = `Hợp đồng của bạn chi trả y tế hiệu quả mà không phải rút tiền từ Giá trị tài khoản sản phẩm chính.`;
+          if (hasInf) items.push(`Infinite Care 2026: Thanh toán chi phí y tế thực tế theo hóa đơn bệnh viện.`);
+          if (hasHosp) items.push(`Hỗ trợ Nằm viện & Phẫu thuật: Trợ cấp tiền mặt theo từng ngày nằm viện để bù thu nhập.`);
+        } else {
+          status = 'alert';
+          badgeTxt = `Còn khoảng trống bảo vệ`;
+          descTxt = `Sản phẩm chính chỉ chi trả cho tử vong hoặc TTTBVV, không chi trả viện phí thông thường.`;
+          items.push(`Khuyến nghị bật thêm: Infinite Care 2026 hoặc Hỗ trợ chi phí Nằm viện.`);
+        }
+      } else if (s === 'surg') {
+        titleTxt = `Tình huống: Cần thực hiện phẫu thuật điều trị`;
+        if (hasInf || hasHosp) {
+          descTxt = `Chi phí phòng mổ và hồi sức được chia sẻ nhờ nhóm sản phẩm bán kèm y tế.`;
+          if (hasInf) items.push(`Infinite Care 2026: Thanh toán chi phí phẫu thuật & thuốc men thực tế trong hạn mức.`);
+          if (hasHosp) items.push(`Hỗ trợ Nằm viện & Phẫu thuật: Nhận thêm khoản trợ cấp phẫu thuật tiền mặt.`);
+        } else {
+          status = 'alert';
+          badgeTxt = `Chưa có bảo vệ phẫu thuật`;
+          descTxt = `Nếu thiếu Rider y tế, toàn bộ chi phí phẫu thuật gia đình phải tự chi trả.`;
+          items.push(`Khuyến nghị bật thêm: Hỗ trợ chi phí Nằm viện và Phẫu thuật + Infinite Care.`);
+        }
+      } else if (s === 'ci') {
+        titleTxt = `Tình huống: Chẩn đoán mắc Bệnh lý nghiêm trọng`;
+        if (hasCI) {
+          descTxt = `Bạn nhận khoản tiền mặt trực tiếp để điều trị sớm và trang trải sinh hoạt khi tạm ngừng làm việc.`;
+          if (sel.includes('ci_full')) items.push(`Bệnh lý nghiêm trọng – Kế hoạch Toàn diện: Chi trả nhiều giai đoạn, mở rộng khả năng phục hồi.`);
+          if (sel.includes('ci_std')) items.push(`Bệnh lý nghiêm trọng – Kế hoạch Tiêu chuẩn: Chi trả ngay khi thỏa định nghĩa bệnh nghiêm trọng.`);
+          if (sel.includes('ci_child')) items.push(`Bệnh lý nghiêm trọng – Kế hoạch cho Trẻ em: Bảo vệ bổ sung nếu người được bảo hiểm là con nhỏ.`);
+          if (hasInf) items.push(`Kết hợp Infinite Care 2026 để thanh toán song song hóa đơn viện phí thực tế.`);
+        } else {
+          status = 'warn';
+          badgeTxt = `Chỉ bảo vệ ung thư tuyến giáp mức TTTBVV`;
+          descTxt = `Max Vững Vàng hỗ trợ ung thư tuyến giáp chưa tiến triển (tối đa 200 triệu), nhưng các bệnh lý nghiêm trọng khác cần Rider chuyên biệt.`;
+          items.push(`Khuyến nghị bật thêm: Bảo hiểm Bệnh lý nghiêm trọng (Toàn diện hoặc Tiêu chuẩn).`);
+        }
+      } else {
+        titleTxt = `Tình huống: Rủi ro Tử vong hoặc TTTBVV`;
+        descTxt = `Sản phẩm chính Techcom Life Max Vững Vàng đóng vai trò lá chắn trụ cột: chi trả Số tiền bảo hiểm (hoặc Giá trị tài khoản nếu lớn hơn) + Giá trị tài khoản đóng thêm, tối đa lên đến 310% STBH khi tai nạn trên phương tiện công cộng.`;
+        items.push(`Sản phẩm chính: Bảo vệ toàn bộ gia đình và thanh toán cho Người thụ hưởng đã chỉ định.`);
+      }
+
+      card.setAttribute('data-status', status);
+      badge.setAttribute('data-status', status === 'ok' ? '' : status);
+      badge.textContent = badgeTxt;
+      title.textContent = titleTxt;
+      desc.textContent = descTxt;
+      list.innerHTML = items.map(function (it) {
+        return `<div style="font-size:0.9rem;color:var(--on-surface);">• ${it}</div>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 9. CHAPTER 6: e-CLAIM STEPPER, COPY, QUIZ & CHECKLIST
+    // =========================================================================
+    function selectClaimStep(step) {
+      appState.selectedClaimStep = step;
+      [1, 2, 3, 4].forEach(function (n) {
+        const b = document.getElementById(`step-btn-${n}`);
+        if (b) b.classList.toggle('is-active', n === step);
+      });
+      const data = CLAIM_STEPS[step] || CLAIM_STEPS[1];
+      const panel = document.getElementById('claim-step-panel');
+      if (!panel) return;
+      panel.innerHTML = `
+        <span class="chip" data-status="info">Bước ${step} / 4</span>
+        <h4 class="sub-title">${data.title}</h4>
+        <p class="body-copy">${data.body}</p>
+        <div class="callout-box" style="margin-top:var(--space-xs);"><strong>Lưu ý thực hành:</strong> ${data.tip}</div>
+      `;
+    }
+
+    function copyText(txt, label) {
+      const fb = document.getElementById('copy-feedback');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () {
+          if (fb) fb.textContent = `Đã sao chép ${label} vào bộ nhớ tạm.`;
+        }).catch(function () {
+          if (fb) fb.textContent = `${label}: ${txt}`;
+        });
+      } else {
+        if (fb) fb.textContent = `${label}: ${txt}`;
+      }
+    }
+
+    function answerQuiz(qIdx, optIdx) {
+      appState.quizAnswers[qIdx] = optIdx;
+      renderQuiz();
+      saveAppState();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quiz-container');
+      const scoreChip = document.getElementById('quiz-score-chip');
+      if (!container) return;
+
+      let correctCount = 0;
+      QUIZ_QUESTIONS.forEach(function (q, idx) {
+        if (appState.quizAnswers[idx] === q.ans) correctCount++;
+      });
+      if (scoreChip) {
+        scoreChip.textContent = `Điểm: ${correctCount}/${QUIZ_QUESTIONS.length}`;
+        scoreChip.setAttribute('data-status', correctCount === QUIZ_QUESTIONS.length ? '' : 'info');
+      }
+
+      container.innerHTML = QUIZ_QUESTIONS.map(function (q, qIdx) {
+        const chosen = appState.quizAnswers[qIdx];
+        const hasChosen = typeof chosen === 'number';
+        const optsHtml = q.opts.map(function (opt, oIdx) {
+          let cls = 'quiz-option';
+          if (hasChosen) {
+            if (oIdx === q.ans) cls += ' is-correct';
+            else if (oIdx === chosen) cls += ' is-wrong';
+          }
+          return `<button type="button" class="${cls}" onclick="answerQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        }).join('');
+
+        const explainHtml = hasChosen
+          ? `<div style="font-size:0.84rem;color:var(--on-surface-variant);margin-top:var(--space-xs);">${q.explain}</div>`
+          : '';
+
+        return `
+          <div style="display:grid;gap:var(--space-xs);padding-bottom:var(--space-sm);border-bottom:1px solid var(--outline-variant);">
+            <strong style="font-size:0.95rem;">${q.q}</strong>
+            <div style="display:grid;gap:var(--space-xs);">${optsHtml}</div>
+            ${explainHtml}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleChecklistItem(chkId) {
+      const idx = appState.checklistDone.indexOf(chkId);
+      if (idx === -1) appState.checklistDone.push(chkId);
+      else appState.checklistDone.splice(idx, 1);
+      renderChecklist();
+      saveAppState();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-container');
+      if (!container) return;
+      container.innerHTML = CHECKLIST_ITEMS.map(function (item) {
+        const checked = appState.checklistDone.includes(item.id) ? 'checked' : '';
+        return `
+          <label class="check-item">
+            <input type="checkbox" ${checked} onchange="toggleChecklistItem('${item.id}')">
+            <span style="font-size:0.92rem;">${item.text}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function handleResetProgress(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Nhấn lần nữa để đặt lại';
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Đặt lại tiến độ';
+      appState.completedChapters = [];
+      appState.checklistDone = [];
+      appState.quizAnswers = {};
+      renderProgress();
+      renderQuiz();
+      renderChecklist();
+      saveAppState();
+    }
+
+    // =========================================================================
+    // 10. INITIALIZATION
+    // =========================================================================
+    async function initApp() {
+      await loadAppState();
+
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+
+      switchLawTab(appState.lawTab);
+      renderTypesGrid();
+      renderTypeDetail();
+      updateBudgetCalc();
+      selectFlowNode(appState.selectedFlowNode);
+      selectProduct(appState.selectedProduct);
+      setSimRate(appState.simRate);
+      renderRiders();
+      renderScenarioOutcome();
+      selectClaimStep(appState.selectedClaimStep);
+      renderQuiz();
+      renderChecklist();
+      renderProgress();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
